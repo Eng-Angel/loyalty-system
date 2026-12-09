@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلول الولاء وتجربة العملاء — برنامج ولاء رقمي للأعمال</title>
+<meta name="description" content="منصة ولاء رقمي تساعد الكافيهات والمطاعم والمتاجر على مكافأة العملاء وفهم سلوكهم وبناء علاقة تخليهم يرجعوا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطّي إلى المحتوى</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="الصفحة الرئيسية"><span class="brand-mark"><i></i></span><span data-brand>حلول الولاء وتجربة العملاء</span></a>
+    <nav aria-label="التنقل الرئيسي">
+      <ul class="nav-links">
+        <li><a href="#problem">التحدي</a></li>
+        <li><a href="#how">كيف يعمل</a></li>
+        <li><a href="#demo">التجربة</a></li>
+        <li><a href="#dashboard">لوحة التحكم</a></li>
+        <li><a href="#industries">القطاعات</a></li>
+        <li><a href="#simulator">المحاكي</a></li>
+        <li><a href="#faq">الأسئلة</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#consult" class="btn btn-primary">اطلب استشارة</a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="top"><span class="brand"><span class="brand-mark"><i></i></span><span data-brand>حلول الولاء وتجربة العملاء</span></span><button class="close" id="menuClose" aria-label="إغلاق القائمة"><i data-lucide="x"></i></button></div>
+  <ul>
+    <li style="transition-delay:.05s"><a href="#problem">التحدي <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.1s"><a href="#how">كيف يعمل <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.15s"><a href="#demo">جرّب بطاقة الولاء <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.2s"><a href="#dashboard">لوحة التحكم <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.25s"><a href="#industries">القطاعات <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.3s"><a href="#simulator">محاكي الأثر <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.35s"><a href="#faq">الأسئلة الشائعة <i data-lucide="arrow-left"></i></a></li>
+  </ul>
+  <a href="#consult" class="btn btn-lime" style="width:100%">اطلب استشارة لنشاطك</a>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow enter">منصة ولاء رقمي للأعمال</span>
+      <h1 class="display enter" style="animation-delay:.1s;margin-top:18px">خلّي كل زيارة<br>سبب <em>لزيارة تانية</em>.</h1>
+      <p class="lead enter" style="animation-delay:.2s">برنامج ولاء رقمي يحوّل العميل اللي جه مرة لعلاقة مستمرة: يكافئه بطريقة بسيطة، يوريك مين بيرجع وليه، ويساعدك توصل له بالعرض المناسب في الوقت المناسب.</p>
+      <div class="hero-ctas enter" style="animation-delay:.3s">
+        <a href="#demo" class="btn btn-primary">جرّب التجربة <i data-lucide="arrow-left" class="arrow"></i></a>
+        <a href="#consult" class="btn btn-ghost">اطلب استشارة لنشاطك</a>
+      </div>
+      <div class="hero-meta enter" style="animation-delay:.4s">
+        <span><i data-lucide="qr-code"></i>انضمام بمسح QR</span>
+        <span><i data-lucide="smartphone"></i>بدون تحميل تطبيق</span>
+        <span><i data-lucide="git-branch"></i>يدعم أكثر من فرع</span>
+      </div>
+    </div>
+    <div class="stage enter" style="animation-delay:.25s" aria-hidden="true">
+      <div class="stage-bg"></div>
+      <div class="layer phone" data-depth="0.6">
+        <div class="phone-screen">
+          <div class="notch"></div>
+          <div class="ps-top"><div><span>أهلاً بعودتك</span><b>سارة م.</b></div><i data-lucide="bell" style="width:18px;height:18px"></i></div>
+          <div class="lcard">
+            <div class="row"><div><small>رصيدك</small><div class="pts num">١٬٢٤٠</div></div><div style="text-align:left"><small>المستوى</small><b style="font-family:var(--f-display);font-weight:500;font-size:.8rem">ذهبي</b></div></div>
+            <div class="stamps" id="heroStamps"></div>
+            <div class="prog-txt">باقي ٢ زيارة على مشروب مجاني</div>
+          </div>
+          <div class="ps-sec"><h5>مكافآت متاحة</h5>
+            <div class="mini-rw"><span class="ic"><i data-lucide="coffee"></i></span><div><b>مشروب مجاني</b><span>أي حجم</span></div><span class="p">٨٠٠</span></div>
+            <div class="mini-rw"><span class="ic"><i data-lucide="cake-slice"></i></span><div><b>حلى مع طلبك</b><span>من الفترينة</span></div><span class="p">٥٠٠</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="layer toast" data-depth="1.2"><span class="ic"><i data-lucide="sparkles"></i></span><div><b>+٤٠ نقطة</b><span>اتضافت لزيارتك النهارده</span></div></div>
+      <div class="layer dash-chip" data-depth="0.9">
+        <div class="t"><span>عملاء عائدون · ٣٠ يوم</span><i data-lucide="trending-up" style="width:14px;height:14px"></i></div>
+        <div class="v num">٦٢٪<small>+٤ نقاط</small></div>
+        <div class="bars"><i style="height:40%;animation-delay:.9s"></i><i style="height:55%;animation-delay:1s"></i><i style="height:48%;animation-delay:1.1s"></i><i style="height:66%;animation-delay:1.2s"></i><i style="height:58%;animation-delay:1.3s"></i><i class="hi" style="height:82%;animation-delay:1.4s"></i><i class="hi" style="height:74%;animation-delay:1.5s"></i></div>
+      </div>
+      <span class="illus"><i data-lucide="info"></i>واجهة توضيحية ببيانات افتراضية</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="problem">
+  <div class="wrap problem-grid">
+    <div class="problem-sticky rv">
+      <span class="eyebrow">التحدي</span>
+      <h2 class="h2" style="margin:14px 0 18px">أغلب العملاء مش بيمشوا لأنهم مش مبسوطين. بيمشوا لأن مفيش سبب يرجعوا.</h2>
+      <p class="lead">العلاقة مع العميل بتتبني بين الزيارات، مش بس أثناءها. ومن غير أداة واضحة، اللحظة دي بتضيع.</p>
+      <div class="compare">
+        <div class="old"><div class="paper" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></div><h4><i data-lucide="file-x"></i>الكارت الورقي</h4><ul><li><i data-lucide="minus"></i>بيضيع أو يتنسي في البيت</li><li><i data-lucide="minus"></i>مفيش أي بيانات عن العميل</li><li><i data-lucide="minus"></i>سهل تقليده</li></ul></div>
+        <div class="new"><div class="paper" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></div><h4><i data-lucide="smartphone"></i>البطاقة الرقمية</h4><ul><li><i data-lucide="check"></i>دايماً على موبايل العميل</li><li><i data-lucide="check"></i>كل زيارة بتتسجل</li><li><i data-lucide="check"></i>تقدر تتواصل وتكافئ</li></ul></div>
+      </div>
+    </div>
+    <ol class="problem-list">
+      <li class="rv"><span class="n">٠١</span><div><h3>العميل بييجي مرة… ومبيرجعش</h3><p>تجربة كويسة لوحدها مش كفاية. من غير حافز واضح أو تذكير، الزيارة الأولى بتبقى الأخيرة.</p></div></li>
+      <li class="rv"><span class="n">٠٢</span><div><h3>الكروت الورقية بتضيع</h3><p>كارت الأختام بيتنسي في جيب أو يترمي، ومعاه بيضيع تقدّم العميل وحماسه.</p></div></li>
+      <li class="rv"><span class="n">٠٣</span><div><h3>مش واضح مين عميلك الحقيقي</h3><p>مين بييجي كل أسبوع؟ مين بطّل ييجي؟ من غير بيانات، القرارات بتبقى تخمين.</p></div></li>
+      <li class="rv"><span class="n">٠٤</span><div><h3>العروض مش بتوصل للشخص الصح</h3><p>خصم عام للكل بيكلّفك كتير ونتيجته غير مضمونة، لأنه مش موجّه لحد بعينه.</p></div></li>
+      <li class="rv"><span class="n">٠٥</span><div><h3>العلاقة مع العميل مش بتتدار</h3><p>الموظف بيعرف العميل الدائم، بس المعرفة دي مش متسجلة في أي مكان ولا بتنتقل بين الفروع.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec dark" id="concept">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">الفكرة</span><h2 class="h2" style="margin-top:14px">ثلاث أطراف، ونظام واحد يربطهم.</h2></div><p class="lead">العميل بياخد تجربة بسيطة وممتعة، وأنت بتاخد وضوح وتحكم، وبينكم علاقة بتكبر مع كل زيارة.</p></div>
+    <div class="eco">
+      <div class="eco-node rv" data-d="1"><span class="ic"><i data-lucide="user-round"></i></span><h3 class="h3">العميل</h3><p>بطاقة على موبايله، بيشوف نقاطه ومكافآته في أي وقت.</p><ul><li>انضمام في ثواني</li><li>تقدّم واضح نحو المكافأة</li><li>عروض تناسبه</li></ul></div>
+      <div class="eco-core rv" data-d="2" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><span class="orb"><i></i></span><span class="orb o2"><i></i></span><div class="c"><b>العلاقة</b><span>زيارة ← مكافأة ← عودة</span></div></div>
+      <div class="eco-node rv" data-d="3"><span class="ic"><i data-lucide="store"></i></span><h3 class="h3">النشاط التجاري</h3><p>لوحة تحكم بتوريك مين عملاءك وإزاي بيتفاعلوا.</p><ul><li>إعداد البرنامج بقواعدك</li><li>تقارير وسلوك العملاء</li><li>حملات موجّهة</li></ul></div>
+    </div>
+    <div class="eco-flow rv"><span><i data-lucide="scan-line"></i>العميل يمسح</span><span><i data-lucide="plus-circle"></i>يجمع</span><span><i data-lucide="gift"></i>يستبدل</span><span><i data-lucide="bar-chart-3"></i>أنت تفهم</span><span><i data-lucide="send"></i>تتواصل</span><span><i data-lucide="repeat"></i>هو يرجع</span></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">كيف يعمل</span><h2 class="h2" style="margin-top:14px">رحلة العميل في خمس لحظات.</h2></div><p class="lead">من أول مسح للكود لحد ما يبقى عميل دائم، كل خطوة مصممة إنها تبقى أسهل من اللي قبلها.</p></div>
+    <div class="journey" id="journey">
+      <span class="prog"></span>
+      <div class="jstep"><span class="dot"><i data-lucide="qr-code"></i></span><div><small>اللحظة ١</small><h3>يمسح الكود</h3><p>كود QR على الكاونتر أو الطاولة أو الفاتورة.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="user-plus"></i></span><div><small>اللحظة ٢</small><h3>ينضم للبرنامج</h3><p>الاسم ورقم الموبايل. من غير تحميل تطبيق.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="stamp"></i></span><div><small>اللحظة ٣</small><h3>يجمع نقاط أو أختام</h3><p>مع كل زيارة أو مشتريات، حسب القواعد اللي تحددها.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="gift"></i></span><div><small>اللحظة ٤</small><h3>يستبدل مكافأته</h3><p>يختار المكافأة ويوريها للموظف للتأكيد.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="heart-handshake"></i></span><div><small>اللحظة ٥</small><h3>العلاقة تكبر</h3><p>أنت بتعرفه أكتر، وهو عنده سبب يرجع.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="demo">
+  <div class="wrap demo-grid">
+    <div class="rv">
+      <div class="device">
+        <div class="phone-screen" id="demoScreen">
+          <div class="notch"></div>
+          <div class="ptoast" id="ptoast" role="status" aria-live="polite"><span class="ic"><i data-lucide="sparkles"></i></span><div><b id="ptoastT" style="font-family:var(--f-display);font-weight:500;display:block"></b><span id="ptoastS" style="color:var(--on-dark-muted)"></span></div></div>
+          <div class="ps-top"><div><span>محمصة الحي · بطاقة الولاء</span><b>أحمد خالد</b></div><i data-lucide="bell" style="width:18px;height:18px"></i></div>
+          <div class="lcard">
+            <div class="row"><div><small>رصيد النقاط</small><div class="pts num" id="pts">٦٤٠</div></div><div style="text-align:left"><small>المستوى</small><b style="font-family:var(--f-display);font-weight:500;font-size:.86rem" id="tier">فضي</b></div></div>
+            <div class="stamps" id="stamps" role="img" aria-label="الأختام"></div>
+            <div class="prog-bar"><i id="tierBar"></i></div>
+            <div class="prog-txt" id="tierTxt"></div>
+          </div>
+          <div class="app-tabs" role="tablist" aria-label="أقسام البطاقة">
+            <button role="tab" aria-selected="true" data-tab="rewards" id="t-rewards" aria-controls="p-rewards">المكافآت</button>
+            <button role="tab" aria-selected="false" data-tab="history" id="t-history" aria-controls="p-history">السجل</button>
+          </div>
+          <div class="app-panel" role="tabpanel" id="p-rewards" aria-labelledby="t-rewards">
+            <div id="rewards"></div>
+            <button class="btn btn-primary redeem-btn" id="redeemBtn" disabled>اختر مكافأة</button>
+          </div>
+          <div class="app-panel" role="tabpanel" id="p-history" aria-labelledby="t-history" hidden><ul class="hist" id="hist"></ul></div>
+          <div class="voucher" id="voucher" role="dialog" aria-modal="true" aria-labelledby="vT">
+            <div class="voucher-in">
+              <h4 id="vT">جاهزة للاستبدال</h4><p id="vS"></p>
+              <div class="qr" id="qr" aria-hidden="true"></div>
+              <div class="code" id="vCode"></div>
+              <p>اعرض الكود ده للموظف لتأكيد المكافأة</p>
+              <button class="btn btn-primary" style="width:100%;margin-top:14px" id="vClose">تم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-side rv" data-d="1">
+      <span class="eyebrow">تجربة العميل · تفاعلية</span>
+      <h2 class="h2">جرّب البطاقة بنفسك، زي ما عميلك هيشوفها.</h2>
+      <p class="lead">سجّل زيارة، شوف النقاط بتزيد والأختام بتكتمل، اختار مكافأة واستبدلها. كل ده على صفحة ويب في موبايل العميل.</p>
+      <div class="demo-actions">
+        <button class="act" id="addVisit"><span class="ic"><i data-lucide="scan-line"></i></span><span><b>سجّل زيارة جديدة</b><small>+١ ختم و+٨٠ نقطة، كأن الموظف مسح الكود</small></span><i data-lucide="arrow-left" class="arrow"></i></button>
+        <button class="act" id="addBonus"><span class="ic"><i data-lucide="megaphone"></i></span><span><b>أرسل عرض نقاط مضاعفة</b><small>إشعار من النشاط للعميل</small></span><i data-lucide="arrow-left" class="arrow"></i></button>
+        <button class="act" id="resetDemo"><span class="ic"><i data-lucide="rotate-ccw"></i></span><span><b>إعادة التجربة</b><small>ارجع للرصيد الأول</small></span><i data-lucide="arrow-left" class="arrow"></i></button>
+      </div>
+      <div class="note"><i data-lucide="info"></i><span>عرض توضيحي يعمل داخل الصفحة فقط، ببيانات افتراضية لنشاط وعميل غير حقيقيين. لا يتم حفظ أو إرسال أي بيانات.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="dashboard">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">لوحة صاحب النشاط</span><h2 class="h2" style="margin-top:14px">كل اللي محتاج تعرفه عن عملاءك، في شاشة واحدة.</h2></div><p class="lead">بدّل بين الأقسام والفترات الزمنية، ومرّر على الرسم البياني لتفاصيل كل نقطة.</p></div>
+    <div class="app rv">
+      <aside class="app-side">
+        <div class="brand"><span class="brand-mark"><i></i></span>لوحة التحكم</div>
+        <div class="side-nav" role="tablist" aria-label="أقسام اللوحة">
+          <button role="tab" aria-selected="true" data-view="overview"><i data-lucide="layout-dashboard"></i>نظرة عامة</button>
+          <button role="tab" aria-selected="false" data-view="customers"><i data-lucide="users"></i>العملاء</button>
+          <button role="tab" aria-selected="false" data-view="campaigns"><i data-lucide="megaphone"></i>الحملات</button>
+          <button role="tab" aria-selected="false" data-view="branches"><i data-lucide="building-2"></i>الفروع</button>
+        </div>
+        <div class="side-foot"><b>محمصة الحي</b>٣ فروع · بيانات توضيحية</div>
+      </aside>
+      <div class="app-main">
+        <div class="app-head">
+          <div><h3 id="viewTitle">نظرة عامة</h3><p>كل الفروع · بيانات توضيحية</p></div>
+          <div class="seg" role="group" aria-label="الفترة الزمنية">
+            <button aria-pressed="false" data-period="7">٧ أيام</button>
+            <button aria-pressed="true" data-period="30">٣٠ يوم</button>
+            <button aria-pressed="false" data-period="90">٩٠ يوم</button>
+          </div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="view on" data-v="overview">
+          <div class="panels">
+            <div class="panel"><h4>نشاط الولاء <small id="chartSub">زيارات مسجلة يومياً</small></h4>
+              <div class="chart-wrap" id="chartWrap"><svg class="chart" id="chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="رسم بياني للزيارات المسجلة والاستبدال"></svg><span class="hd" id="hd"></span><div class="tip" id="tip"></div></div>
+              <div class="axis" id="axis"></div>
+              <div class="legend"><span><i></i>زيارات مسجلة</span><span><i class="b"></i>استبدال مكافآت</span></div>
+            </div>
+            <div class="panel"><h4>العملاء العائدون</h4>
+              <div class="donut-wrap"><svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="48"/><circle class="seg-a" id="donutA" cx="60" cy="60" r="48" stroke-dasharray="0 302" transform="rotate(-90 60 60)" stroke-linecap="round"/><text x="60" y="67" text-anchor="middle" font-family="Alexandria" font-size="20" font-weight="600" fill="#15221C" id="donutT"></text></svg>
+              <div class="dl"><div><i></i>عائدون <b id="dlA"></b></div><div><i class="s"></i>زيارة واحدة <b id="dlB"></b></div></div></div>
+              <h4 style="margin-top:18px">أعلى المكافآت استبدالاً</h4>
+              <div class="blist" id="topRewards"></div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-v="customers">
+          <div class="panel" style="margin-top:14px"><h4>آخر نشاط للعملاء <small>أسماء افتراضية</small></h4>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>العميل</th><th>آخر زيارة</th><th>الزيارات</th><th>النقاط</th><th>الشريحة</th></tr></thead><tbody id="custRows"></tbody></table></div>
+          </div>
+        </div>
+        <div class="view" data-v="campaigns">
+          <div class="camp" style="margin-top:14px" id="campCards"></div>
+          <div class="panel" style="margin-top:14px"><h4>مسار حملة «وحشتنا» <small>للعملاء اللي غابوا +٣٠ يوم</small></h4><div class="funnel" id="funnel"></div></div>
+        </div>
+        <div class="view" data-v="branches">
+          <div class="panel" style="margin-top:14px"><h4>الزيارات المسجلة حسب الفرع</h4><div class="blist" id="branchBars"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note rv" style="max-width:720px"><i data-lucide="info"></i><span>كل الأرقام والأسماء في اللوحة افتراضية لغرض التوضيح فقط، ولا تمثل نتائج عملاء حقيقيين.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">القدرات</span><h2 class="h2" style="margin-top:14px">أدوات أقل تعقيداً، وتأثير أوضح.</h2></div><p class="lead">أربع مجموعات بتغطي دورة العلاقة مع العميل كاملة، من أول ختم لحد التقرير الشهري.</p></div>
+    <div class="bento">
+      <div class="bx bx-a rv">
+        <div><i data-lucide="wallet-cards" style="color:var(--lime)"></i><h3 class="h3">إدارة الولاء</h3><p>اختار النظام اللي يناسب نشاطك: نقاط، أختام، أو الاتنين.</p>
+          <ul class="flist"><li><i data-lucide="credit-card"></i>بطاقات رقمية</li><li><i data-lucide="coins"></i>نقاط على المشتريات</li><li><i data-lucide="stamp"></i>أختام على الزيارات</li><li><i data-lucide="gift"></i>مكافآت واستبدال</li></ul></div>
+        <div class="mini-card" aria-hidden="true"><small>بطاقة الأختام</small><b>كل ١٠ زيارات = مشروب مجاني</b><div class="stamps" id="miniStamps"></div></div>
+      </div>
+      <div class="bx bx-b rv" data-d="1"><i data-lucide="users-round" style="color:var(--forest-3)"></i><h3 class="h3">فهم العملاء</h3><p>ملف لكل عميل بسجل زياراته ونشاطه، وتقسيم لشرائح تقدر تتواصل معاها.</p>
+        <div class="segs"><span>عملاء دائمون <b>٣١٢</b></span><span>جدد هذا الشهر <b>١٨٤</b></span><span>غابوا +٣٠ يوم <b>٩٦</b></span><span>قريبين من مكافأة <b>٥٧</b></span></div>
+        <p class="fine">أرقام توضيحية</p>
+      </div>
+      <div class="bx bx-c rv"><i data-lucide="megaphone" style="color:var(--forest-3)"></i><h3 class="h3">التسويق</h3><p>حملات وكوبونات وعروض موجهة لشريحة محددة بدل خصم عام للكل.</p>
+        <div class="msg"><div class="h"><span>إشعار · محمصة الحي</span><span>الآن</span></div>وحشتنا يا أحمد! نقاطك مضاعفة على أي مشروب لحد الخميس.</div>
+        <p class="fine">الإرسال عبر SMS أو واتساب يعتمد على مزوّد خارجي.</p>
+      </div>
+      <div class="bx bx-d rv" data-d="1"><i data-lucide="briefcase-business" style="color:var(--forest-3)"></i><h3 class="h3">إدارة النشاط</h3><p>تحكم في الفروع والموظفين وقواعد البرنامج من مكان واحد، مع صلاحيات لكل دور.</p>
+        <div class="ops"><div><i data-lucide="building-2"></i><b>الفروع</b><small>أداء كل فرع لوحده</small></div><div><i data-lucide="id-card"></i><b>الموظفين</b><small>صلاحيات وسجل عمليات</small></div><div><i data-lucide="file-bar-chart"></i><b>التقارير</b><small>أسبوعية وشهرية</small></div><div><i data-lucide="sliders-horizontal"></i><b>الإعدادات</b><small>قواعد النقاط والمكافآت</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="industries">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">القطاعات</span><h2 class="h2" style="margin-top:14px">نفس الفكرة، بتتشكل حسب طبيعة نشاطك.</h2></div><p class="lead">الولاء في الكافيه غير الجيم. اختار القطاع وشوف إزاي البرنامج ممكن يشتغل فيه.</p></div>
+    <div class="ind">
+      <ul class="ind-list rv" role="tablist" aria-label="القطاعات" id="indList"></ul>
+      <div class="ind-show rv" data-d="1" id="indShow" role="tabpanel">
+        <div class="ind-img" id="indImg"><img id="indPic" alt="" width="1200" height="900"><span class="fb"><i data-lucide="image"></i></span><span class="cap" id="indCap"></span></div>
+        <div class="ind-body" id="indBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="simulator">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">محاكي الأثر</span><h2 class="h2" style="margin-top:14px">احسبها بأرقامك، بشكل تقريبي.</h2></div><p class="lead">حرّك القيم واعرف أثر زيادة بسيطة في الزيارات المتكررة على الإيراد. حساب افتراضي يساعدك تفكر، مش وعد بنتيجة.</p></div>
+    <div class="sim rv">
+      <div class="sim-in">
+        <div class="field-r"><label for="sCust">متوسط العملاء يومياً <output id="oCust" class="num"></output></label><input type="range" id="sCust" min="10" max="600" step="5" value="120"></div>
+        <div class="field-r"><label for="sTicket">متوسط قيمة الفاتورة (جنيه) <output id="oTicket" class="num"></output></label><input type="range" id="sTicket" min="20" max="1500" step="10" value="150"></div>
+        <div class="field-r"><label for="sLift">تحسّن افتراضي في الزيارات المتكررة <output id="oLift" class="num"></output></label><input type="range" id="sLift" min="1" max="25" step="1" value="5"><small>نسبة زيارات إضافية من عملاء حاليين بيرجعوا أكتر.</small></div>
+        <div class="field-r"><label for="sDays">أيام التشغيل شهرياً <output id="oDays" class="num"></output></label><input type="range" id="sDays" min="10" max="31" step="1" value="26"></div>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <small>إيراد شهري إضافي تقديري</small>
+        <div class="big"><b id="rMonth" style="font-weight:inherit">0</b><span>جنيه / شهر</span></div>
+        <small id="rVisits"></small>
+        <div class="scen">
+          <div><small>سيناريو متحفظ</small><b id="rLow"></b><small>نصف النسبة</small></div>
+          <div><small>السيناريو المُدخل</small><b id="rMid"></b><small id="rMidL"></small></div>
+          <div><small>تقدير سنوي</small><b id="rYear"></b><small>× ١٢ شهر</small></div>
+        </div>
+        <div class="cmp">
+          <div><div class="lbl"><span>الإيراد الشهري الحالي التقديري</span><b id="cNow"></b></div><div class="bar"><i id="bNow"></i></div></div>
+          <div><div class="lbl"><span>مع التحسّن الافتراضي</span><b id="cNew"></b></div><div class="bar"><i class="l" id="bNew"></i></div></div>
+        </div>
+        <div class="note"><i data-lucide="calculator"></i><span>المعادلة: العملاء × أيام التشغيل × قيمة الفاتورة × نسبة التحسّن. النتائج افتراضية بالكامل ولا تمثل ضماناً، والنتيجة الفعلية تعتمد على نشاطك وطريقة تطبيق البرنامج.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="integrations">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">المحافظ الرقمية والتكاملات</span><h2 class="h2" style="margin-top:14px">بوضوح: إيه الأساسي، وإيه محتاج إعداد إضافي.</h2></div><p class="lead">بعض التجارب بتعتمد على أطراف خارجية أو تطوير مخصص. بنفرّقها بوضوح عشان قرارك يبقى مبني على الواقع.</p></div>
+    <div class="road rv">
+      <div><span class="tag live"><i data-lucide="check" style="width:13px;height:13px"></i>القدرات الأساسية</span><h3>جوهر البرنامج</h3><ul>
+        <li><i data-lucide="credit-card"></i><span><b>بطاقة ولاء على الويب</b>تفتح من متصفح الموبايل بدون تطبيق</span></li>
+        <li><i data-lucide="qr-code"></i><span><b>انضمام بكود QR</b>للكاونتر والطاولات والفواتير</span></li>
+        <li><i data-lucide="bar-chart-3"></i><span><b>لوحة تحكم وتقارير</b>للعملاء والزيارات والمكافآت</span></li></ul></div>
+      <div><span class="tag">يحتاج إعداداً أو مزوّداً</span><h3>تكاملات اختيارية</h3><ul>
+        <li><i data-lucide="wallet"></i><span><b>Apple Wallet و Google Wallet</b>يتطلب حسابات مطوّر وإعداد شهادات</span></li>
+        <li><i data-lucide="message-square"></i><span><b>رسائل SMS وواتساب</b>عبر مزوّد رسائل معتمد وبتكلفة منفصلة</span></li>
+        <li><i data-lucide="receipt"></i><span><b>ربط نظام الكاشير</b>حسب النظام المستخدم وإتاحة الربط فيه</span></li></ul></div>
+      <div><span class="tag soon">قيد الدراسة</span><h3>تجارب مستقبلية</h3><ul>
+        <li><i data-lucide="nfc"></i><span><b>تجارب NFC</b>تسجيل الزيارة بلمسة للموبايل</span></li>
+        <li><i data-lucide="map-pin"></i><span><b>إشعارات حسب القرب</b>تعتمد على دعم المحافظ وموافقة العميل</span></li>
+        <li><i data-lucide="book-open"></i><span><b>منيو وكتالوج رقمي متصل</b>مرتبط بالمكافآت والعروض</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="consult">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">استشارة لنشاطك</span><h2 class="h2" style="margin-top:14px">أربع خطوات، وتوصية مبدئية مبنية على إجاباتك.</h2></div><p class="lead">جاوب عن نشاطك والتحديات اللي بتواجهها، وهتطلع لك خطة مقترحة تقدر تنسخها أو تحملها أو تبعتها.</p></div>
+    <div class="q-shell rv">
+      <aside class="q-aside">
+        <h3>استشارة مبدئية</h3><p>حوالي دقيقتين. في الآخر هتتجهز رسالة واتساب بإجاباتك، وأنت اللي تضغط إرسال.</p>
+        <ol class="q-steps" id="qSteps">
+          <li class="cur"><span class="d">١</span><span>عن نشاطك</span></li>
+          <li><span class="d">٢</span><span>التحديات</span></li>
+          <li><span class="d">٣</span><span>القدرات المطلوبة</span></li>
+          <li><span class="d">٤</span><span>بيانات التواصل</span></li>
+          <li><span class="d">٥</span><span>المراجعة</span></li>
+        </ol>
+      </aside>
+      <div class="q-main">
+        <div class="q-bar" aria-hidden="true"><i id="qBar" style="width:20%"></i></div>
+        <form id="qForm" novalidate>
+          <div class="q-step on" data-step="0">
+            <small>الخطوة ١ من ٥</small><h3>عرّفنا على نشاطك</h3><p>معلومات أساسية تساعدنا نفهم حجم وطبيعة النشاط.</p>
+            <div class="fgrid">
+              <div class="f"><label for="bName">اسم النشاط</label><input id="bName" name="bName" autocomplete="organization" required><span class="em"><i data-lucide="alert-circle"></i>اكتب اسم النشاط</span></div>
+              <div class="f"><label for="bType">نوع النشاط</label><select id="bType" name="bType" required><option value="">اختر</option><option>كافيه</option><option>مطعم</option><option>محمصة قهوة</option><option>متجر تجزئة</option><option>صالون حلاقة</option><option>صالون تجميل</option><option>جيم</option><option>نشاط آخر</option></select><span class="em"><i data-lucide="alert-circle"></i>اختر نوع النشاط</span></div>
+              <div class="f"><label for="bBranches">عدد الفروع</label><select id="bBranches" name="bBranches" required><option value="">اختر</option><option>فرع واحد</option><option>٢ – ٣ فروع</option><option>٤ – ١٠ فروع</option><option>أكثر من ١٠</option></select><span class="em"><i data-lucide="alert-circle"></i>اختر عدد الفروع</span></div>
+              <div class="f"><label for="bVolume">عدد العملاء يومياً تقريباً</label><select id="bVolume" name="bVolume" required><option value="">اختر</option><option>أقل من ٥٠</option><option>٥٠ – ١٥٠</option><option>١٥٠ – ٤٠٠</option><option>أكثر من ٤٠٠</option></select><span class="em"><i data-lucide="alert-circle"></i>اختر العدد التقريبي</span></div>
+            </div>
+          </div>
+          <div class="q-step" data-step="1">
+            <small>الخطوة ٢ من ٥</small><h3>إيه أكتر حاجة بتواجهك؟</h3><p>اختار كل اللي ينطبق.</p>
+            <div class="chips" data-group="challenges">
+              <button type="button" class="chip" aria-pressed="false" data-v="retention"><span class="ic"><i data-lucide="user-minus"></i></span><span>العملاء مش بيرجعوا</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="data"><span class="ic"><i data-lucide="database"></i></span><span>مفيش بيانات عن العملاء</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="paper"><span class="ic"><i data-lucide="file-x"></i></span><span>بنستخدم كروت ورقية</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="marketing"><span class="ic"><i data-lucide="megaphone-off"></i></span><span>التسويق مش بيجيب تفاعل</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="offers"><span class="ic"><i data-lucide="ticket-percent"></i></span><span>صعوبة إدارة العروض</span></button>
+            </div>
+            <p class="group-err" id="err-challenges" role="alert"><i data-lucide="alert-circle"></i>اختار تحدي واحد على الأقل</p>
+          </div>
+          <div class="q-step" data-step="2">
+            <small>الخطوة ٣ من ٥</small><h3>إيه اللي محتاجه من المنصة؟</h3><p>اختار القدرات اللي تهمك.</p>
+            <div class="chips" data-group="needs">
+              <button type="button" class="chip" aria-pressed="false" data-v="cards"><span class="ic"><i data-lucide="credit-card"></i></span><span>بطاقات ولاء رقمية</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="points"><span class="ic"><i data-lucide="coins"></i></span><span>نقاط ومكافآت</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="crm"><span class="ic"><i data-lucide="users"></i></span><span>إدارة العملاء</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="campaigns"><span class="ic"><i data-lucide="send"></i></span><span>حملات تسويقية</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="analytics"><span class="ic"><i data-lucide="bar-chart-3"></i></span><span>تحليلات وتقارير</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="branches"><span class="ic"><i data-lucide="building-2"></i></span><span>إدارة الفروع</span></button>
+            </div>
+            <p class="group-err" id="err-needs" role="alert"><i data-lucide="alert-circle"></i>اختار قدرة واحدة على الأقل</p>
+          </div>
+          <div class="q-step" data-step="3">
+            <small>الخطوة ٤ من ٥</small><h3>نتواصل معاك إزاي؟</h3><p>البيانات دي للتواصل بخصوص الاستشارة فقط.</p>
+            <div class="fgrid">
+              <div class="f"><label for="cName">الاسم</label><input id="cName" name="cName" autocomplete="name" required><span class="em"><i data-lucide="alert-circle"></i>اكتب اسمك</span></div>
+              <div class="f"><label for="cPhone">رقم الموبايل</label><input id="cPhone" name="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1X XXXX XXXX" required><span class="em"><i data-lucide="alert-circle"></i>اكتب رقم صحيح (٨ – ١٥ رقم)</span></div>
+              <div class="f" style="grid-column:1/-1"><label for="cEmail">البريد الإلكتروني <span class="opt">(اختياري)</span></label><input id="cEmail" name="cEmail" type="email" autocomplete="email" placeholder="name@example.com"><span class="em"><i data-lucide="alert-circle"></i>صيغة البريد غير صحيحة</span></div>
+              <div class="f" style="grid-column:1/-1"><label for="cNotes">ملاحظات إضافية <span class="opt">(اختياري)</span></label><textarea id="cNotes" name="cNotes" rows="3" maxlength="600" placeholder="أي تفاصيل تحب نعرفها قبل الاستشارة"></textarea></div>
+            </div>
+          </div>
+          <div class="q-step" data-step="4">
+            <small>الخطوة ٥ من ٥</small><h3>راجع إجاباتك</h3><p>تقدر تعدّل أي خطوة قبل ما نجهّز التوصية.</p>
+            <dl class="review" id="review"></dl>
+          </div>
+          <div class="q-step" data-step="5" id="resultStep"></div>
+          <div class="q-nav" id="qNav">
+            <button type="button" class="btn btn-ghost" id="qPrev" hidden><i data-lucide="arrow-right"></i>السابق</button>
+            <button type="button" class="btn btn-primary" id="qNext">التالي<i data-lucide="arrow-left" class="arrow"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv"><span class="eyebrow">أسئلة شائعة</span><h2 class="h2" style="margin:14px 0 16px">إجابات مباشرة.</h2><p class="lead">لو سؤالك مش موجود، اكتبه مع طلب الاستشارة.</p></div>
+    <div class="faq rv" data-d="1">
+      <details><summary>يعني إيه برنامج ولاء رقمي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>بديل للكارت الورقي: العميل عنده بطاقة على موبايله بتجمع نقاط أو أختام مع كل زيارة أو شراء، ويستبدلها بمكافآت. وأنت بتشوف كل النشاط ده في لوحة تحكم.</p></div></details>
+      <details><summary>هل العميل محتاج يحمّل تطبيق؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>لا. البطاقة بتفتح كصفحة ويب من متصفح الموبايل بعد مسح كود QR. إضافتها لمحفظة Apple أو Google تكامل اختياري يحتاج إعداد إضافي.</p></div></details>
+      <details><summary>الانضمام بكود QR بيشتغل إزاي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>بتحط الكود على الكاونتر أو الطاولة أو الفاتورة. العميل يمسحه بكاميرا الموبايل، يكتب اسمه ورقمه، وبطاقته تبقى جاهزة في ثواني.</p></div></details>
+      <details><summary>هل يدعم أكثر من فرع؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>أيوه. نفس البطاقة بتشتغل في كل الفروع، وتقدر تشوف أداء كل فرع لوحده وتحدد صلاحيات الموظفين في كل فرع.</p></div></details>
+      <details><summary>هل البطاقة ممكن تكون بهوية نشاطي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>أيوه، الشعار والألوان واسم البرنامج والمكافآت كلها بتتظبط حسب هويتك.</p></div></details>
+      <details><summary>أقدر أدير المكافآت بنفسي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>أيوه، من لوحة التحكم بتحدد المكافآت وتكلفتها بالنقاط أو الأختام، وتوقفها أو تعدلها في أي وقت.</p></div></details>
+      <details><summary>هل المحافظ الرقمية متاحة؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>تكامل Apple Wallet و Google Wallet اختياري ويتطلب إعداد حسابات وشهادات خاصة بكل منصة. بنوضح المتطلبات أثناء الاستشارة.</p></div></details>
+      <details><summary>إزاي أطلب استشارة؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>كمّل الاستبيان في قسم <a href="#consult" style="text-decoration:underline">الاستشارة</a>. في الآخر هيفتح واتساب برسالة جاهزة فيها كل إجاباتك، وتضغط إرسال.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta dark">
+  <span class="ring-deco" aria-hidden="true"></span>
+  <div class="wrap cta-in">
+    <h2 class="rv">ابدأ ببناء علاقة<br><span>أقوى مع عملائك.</span></h2>
+    <div class="cta-side rv" data-d="1"><p>استشارة مبدئية بدون التزام، نفهم فيها نشاطك ونقترح برنامج ولاء يناسبه.</p><div class="row"><a href="#consult" class="btn btn-lime">اطلب استشارة <i data-lucide="arrow-left" class="arrow"></i></a><a href="#demo" class="btn btn-ghost">جرّب البطاقة</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><div class="brand"><span class="brand-mark"><i></i></span><span data-brand>حلول الولاء وتجربة العملاء</span></div><p style="max-width:36ch">منصة ولاء رقمي تساعد الأنشطة التجارية على مكافأة عملائها وفهمهم وبناء علاقة مستمرة معهم.</p></div>
+      <div><h4>الموقع</h4><ul><li><a href="#problem">التحدي</a></li><li><a href="#how">كيف يعمل</a></li><li><a href="#industries">القطاعات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
+      <div><h4>المنتج</h4><ul><li><a href="#demo">بطاقة الولاء</a></li><li><a href="#dashboard">لوحة التحكم</a></li><li><a href="#capabilities">القدرات</a></li><li><a href="#integrations">التكاملات</a></li></ul></div>
+      <div><h4>تواصل</h4><ul><li>البريد: [يُضاف لاحقاً]</li><li>الهاتف: [يُضاف لاحقاً]</li><li><a href="#consult">طلب استشارة</a></li></ul></div>
+    </div>
+    <div class="ft-b"><span>© <span id="yr"></span> <span data-brand>حلول الولاء وتجربة العملاء</span>. جميع الحقوق محفوظة.</span><span>كل البيانات المعروضة في الموقع توضيحية.</span></div>
+  </div>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

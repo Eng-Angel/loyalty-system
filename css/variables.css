@@ -1,0 +1,13 @@
+/* Design tokens — colors, typography, radii, motion, layout widths */
+
+:root{
+  --ink:#15221C;--forest:#1F3A2F;--forest-2:#2D4E3F;--forest-3:#3E6352;
+  --cream:#F6F3EA;--ivory:#FFFDF8;--stone:#E8E4D8;--stone-2:#D9D4C4;
+  --olive:#7E8A66;--lime:#C9DA7E;--lime-2:#B4C865;--bronze:#A9814F;
+  --text:#1E261F;--muted:#6E7369;--line:rgba(30,38,31,.12);--line-2:rgba(30,38,31,.2);
+  --on-dark:#EFEDE3;--on-dark-muted:rgba(239,237,227,.62);--line-dark:rgba(239,237,227,.14);
+  --f-display:"Alexandria",system-ui,sans-serif;--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --r-sm:6px;--r:12px;--r-lg:20px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --max:1200px;--gutter:clamp(18px,4vw,40px);
+}

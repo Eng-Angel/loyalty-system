@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلول الولاء وتجربة العملاء — برنامج ولاء رقمي للأعمال</title>
+<meta name="description" content="منصة ولاء رقمي تساعد الكافيهات والمطاعم والمتاجر على مكافأة العملاء وفهم سلوكهم وبناء علاقة تخليهم يرجعوا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+<style>
+:root{
+  --ink:#15221C;--forest:#1F3A2F;--forest-2:#2D4E3F;--forest-3:#3E6352;
+  --cream:#F6F3EA;--ivory:#FFFDF8;--stone:#E8E4D8;--stone-2:#D9D4C4;
+  --olive:#7E8A66;--lime:#C9DA7E;--lime-2:#B4C865;--bronze:#A9814F;
+  --text:#1E261F;--muted:#6E7369;--line:rgba(30,38,31,.12);--line-2:rgba(30,38,31,.2);
+  --on-dark:#EFEDE3;--on-dark-muted:rgba(239,237,227,.62);--line-dark:rgba(239,237,227,.14);
+  --f-display:"Alexandria",system-ui,sans-serif;--f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --r-sm:6px;--r:12px;--r-lg:20px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --max:1200px;--gutter:clamp(18px,4vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);color:var(--text);background:var(--cream);line-height:1.75;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--on-dark);padding:10px 16px;border-radius:var(--r-sm);z-index:100}
+.skip:focus{top:12px}
+svg.lucide{width:20px;height:20px;stroke-width:1.6;flex-shrink:0}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.display{font-size:clamp(2.1rem,5.4vw,4.1rem);font-weight:600;line-height:1.22}
+.h2{font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.35}
+.h3{font-size:clamp(1.12rem,1.6vw,1.3rem)}
+.lead{font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--muted);max-width:56ch}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.8rem;font-weight:500;color:var(--olive);letter-spacing:.02em}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.dark .eyebrow{color:var(--lime)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-family:var(--f-display);padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.tag.live{border-color:transparent;background:rgba(126,138,102,.16);color:var(--forest)}
+.tag.soon{border-style:dashed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font-family:var(--f-display);font-weight:500;font-size:.95rem;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--on-dark)}
+.btn-primary:hover{background:var(--forest-2)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-lime:hover{background:var(--lime-2)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.dark .btn-ghost{border-color:var(--line-dark);color:var(--on-dark)}
+.dark .btn-ghost:hover{border-color:var(--on-dark)}
+.btn .lucide{transition:transform .3s var(--ease)}
+.btn:hover .arrow{transform:translateX(-4px)}
+.nav{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .35s,box-shadow .35s}
+.nav.scrolled{background:rgba(246,243,234,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:600;font-size:.98rem;color:var(--ink)}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;position:relative;flex-shrink:0}
+.brand-mark i{width:12px;height:12px;border-radius:50%;border:2px solid var(--lime)}
+.brand-mark::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lime);top:7px;inset-inline-start:7px}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:block;padding:8px 12px;font-size:.88rem;color:var(--muted);border-radius:99px;transition:color .2s,background .2s;font-family:var(--f-display)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);background:rgba(30,38,31,.06)}
+.nav-cta{display:flex;align-items:center;gap:8px}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);place-items:center}
+.mobile-menu{position:fixed;inset:0;background:var(--ink);color:var(--on-dark);z-index:60;padding:24px var(--gutter);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu .top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.mobile-menu .brand{color:var(--on-dark)}
+.mobile-menu ul{list-style:none;margin-top:36px;flex:1}
+.mobile-menu li{border-bottom:1px solid var(--line-dark);transform:translateY(12px);opacity:0;transition:all .45s var(--ease)}
+.mobile-menu.open li{transform:none;opacity:1}
+.mobile-menu li a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-family:var(--f-display);font-size:1.25rem}
+.mobile-menu .close{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;color:var(--on-dark)}
+@media (max-width:1040px){.nav-links{display:none}.menu-btn{display:grid}}
+@media (max-width:560px){.nav-cta .btn{display:none}.brand span{font-size:.88rem}}
+section{position:relative}
+.sec{padding-block:clamp(72px,10vw,136px)}
+.dark{background:var(--ink);color:var(--on-dark)}
+.dark h1,.dark h2,.dark h3,.dark h4{color:var(--on-dark)}
+.dark .lead{color:var(--on-dark-muted)}
+.ivory{background:var(--ivory)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr;gap:16px}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.08s}.rv[data-d="2"]{transition-delay:.16s}.rv[data-d="3"]{transition-delay:.24s}
+.hero{padding-top:clamp(112px,14vw,150px);padding-bottom:clamp(56px,8vw,96px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1 em{font-style:normal;color:var(--forest-3);position:relative;white-space:nowrap;z-index:0}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.08em;height:.14em;background:var(--lime);z-index:-1;border-radius:2px;transform-origin:right;animation:underline 1.1s .6s var(--ease) both}
+@keyframes underline{from{transform:scaleX(0)}}
+.hero .lead{margin-top:24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta .lucide{width:17px;height:17px;color:var(--olive)}
+.stage{position:relative;height:560px}
+.stage-bg{position:absolute;inset:6% 4% 0 8%;border-radius:var(--r-lg);background:var(--forest);overflow:hidden}
+.stage-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);background-size:44px 44px;opacity:.5;mask-image:radial-gradient(circle at 60% 40%,#000 0,transparent 75%)}
+.layer{position:absolute;will-change:transform;transition:transform .2s linear}
+.phone{width:262px;height:520px;border-radius:38px;background:#0E1712;padding:9px;box-shadow:0 40px 80px -30px rgba(10,20,15,.55);inset-inline-start:22%;top:0}
+.phone-screen{width:100%;height:100%;border-radius:30px;background:var(--ivory);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0E1712;z-index:3}
+.ps-top{padding:42px 16px 14px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--muted)}
+.ps-top b{font-family:var(--f-display);color:var(--ink);font-size:.86rem;font-weight:500;display:block}
+.lcard{margin:0 12px;border-radius:16px;padding:16px;background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.lcard::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(201,218,126,.25);inset-inline-end:-70px;top:-80px}
+.lcard::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid rgba(201,218,126,.18);inset-inline-end:-40px;top:-50px}
+.lcard .row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.lcard small{font-size:.66rem;color:var(--on-dark-muted);display:block}
+.lcard .pts{font-family:var(--f-display);font-size:1.9rem;font-weight:600;line-height:1.2;color:var(--lime);display:inline-block}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px;position:relative;z-index:1}
+.stamp{aspect-ratio:1;border-radius:50%;border:1px dashed rgba(239,237,227,.3);display:grid;place-items:center;transition:all .4s var(--ease)}
+.stamp.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.stamp .lucide{width:13px;height:13px;stroke-width:2}
+.ps-sec{padding:14px 16px 0}
+.ps-sec h5{font-family:var(--f-display);font-weight:500;font-size:.76rem;margin-bottom:8px;color:var(--ink)}
+.mini-rw{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:.72rem}
+.mini-rw .ic{width:32px;height:32px;border-radius:9px;background:var(--cream);display:grid;place-items:center;color:var(--forest)}
+.mini-rw .ic .lucide{width:16px;height:16px}
+.mini-rw b{display:block;font-weight:500;color:var(--ink);font-size:.76rem}
+.mini-rw .p{margin-inline-start:auto;font-family:var(--f-display);color:var(--olive)}
+.dash-chip{width:250px;background:var(--ivory);border-radius:16px;padding:16px;box-shadow:0 30px 60px -28px rgba(10,20,15,.5);inset-inline-end:0;top:64%;border:1px solid var(--line)}
+.dash-chip .t{font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between}
+.dash-chip .v{font-family:var(--f-display);font-size:1.5rem;font-weight:600;color:var(--ink);margin:2px 0 8px}
+.dash-chip .v small{font-size:.72rem;color:var(--forest-3);font-weight:500;margin-inline-start:6px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:46px}
+.bars i{flex:1;background:var(--stone);border-radius:3px 3px 0 0;transform-origin:bottom;animation:grow 1s var(--ease) both}
+.bars i.hi{background:var(--forest-3)}
+@keyframes grow{from{transform:scaleY(0)}}
+.toast{inset-inline-start:0;top:3%;background:var(--ivory);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 24px 50px -24px rgba(10,20,15,.5);border:1px solid var(--line);font-size:.76rem;max-width:230px;top:3%}
+.toast .ic{width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.toast .ic .lucide{width:17px;height:17px}
+.toast b{display:block;font-family:var(--f-display);font-weight:500;color:var(--ink);font-size:.8rem}
+.toast span{color:var(--muted)}
+.illus{position:absolute;bottom:-28px;inset-inline-start:8%;font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.illus .lucide{width:14px;height:14px}
+.enter{animation:enter 1.1s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(30px)}}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.stage{max-width:520px;margin-inline:auto;width:100%;margin-top:12px}}
+@media (max-width:520px){
+  .stage{height:470px}
+  .phone{width:220px;height:440px;border-radius:32px;inset-inline-start:calc(50% - 110px)}
+  .phone-screen{border-radius:25px}
+  .dash-chip{width:170px;padding:12px;top:70%}
+  .dash-chip .v{font-size:1.15rem}
+  .toast{max-width:180px;padding:10px;top:2%}
+  .stage-bg{inset:8% 0 0 0}
+}
+.problem-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px)}
+.problem-sticky{position:sticky;top:120px;align-self:start}
+.problem-list{list-style:none}
+.problem-list li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:30px 0;border-top:1px solid var(--line)}
+.problem-list li:last-child{border-bottom:1px solid var(--line)}
+.problem-list .n{font-family:var(--f-display);font-size:.82rem;color:var(--bronze);padding-top:6px}
+.problem-list h3{font-size:1.2rem;margin-bottom:6px}
+.problem-list p{color:var(--muted);max-width:52ch}
+.compare{display:grid;grid-template-columns:1fr 1fr;margin-top:48px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.compare>div{padding:26px}
+.compare .old{background:var(--stone)}
+.compare .new{background:var(--ink);color:var(--on-dark)}
+.compare h4{font-size:.92rem;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.compare .new h4{color:var(--lime)}
+.compare ul{list-style:none;font-size:.9rem;display:grid;gap:9px}
+.compare li{display:flex;gap:8px;align-items:flex-start}
+.compare li .lucide{width:16px;height:16px;margin-top:5px}
+.compare .old li{color:var(--muted)}
+.paper{display:flex;gap:6px;margin-bottom:18px}
+.paper i{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--stone-2);display:block}
+.paper i.x{border-style:solid;border-color:var(--olive);background:rgba(126,138,102,.2)}
+.new .paper i{border-color:var(--line-dark)}
+.new .paper i.x{background:var(--lime);border-color:var(--lime)}
+@media (max-width:860px){.problem-grid{grid-template-columns:1fr}.problem-sticky{position:static}}
+@media (max-width:520px){.compare{grid-template-columns:1fr}.problem-list li{grid-template-columns:44px 1fr}}
+.eco{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.eco-node{padding:28px;border:1px solid var(--line-dark);border-radius:var(--r-lg);background:rgba(255,255,255,.02)}
+.eco-node .ic{width:44px;height:44px;border-radius:12px;background:rgba(201,218,126,.12);color:var(--lime);display:grid;place-items:center;margin-bottom:18px}
+.eco-node h3{margin-bottom:8px}
+.eco-node p{color:var(--on-dark-muted);font-size:.94rem}
+.eco-node ul{list-style:none;margin-top:16px;display:grid;gap:6px;font-size:.86rem;color:var(--on-dark-muted)}
+.eco-node li::before{content:"— ";color:var(--lime)}
+.eco-core{width:240px;height:240px;position:relative;display:grid;place-items:center;margin-inline:-10px;z-index:1}
+.eco-core .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line-dark)}
+.eco-core .ring.r2{inset:30px;border-color:rgba(201,218,126,.3)}
+.eco-core .orb{position:absolute;inset:0;animation:spin 14s linear infinite}
+.eco-core .orb i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(201,218,126,.15)}
+.eco-core .orb.o2{animation-duration:20s;animation-direction:reverse;inset:30px}
+.eco-core .orb.o2 i{background:var(--bronze);box-shadow:none;width:8px;height:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eco-core .c{text-align:center;position:relative}
+.eco-core .c b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.2rem;color:var(--on-dark)}
+.eco-core .c span{font-size:.8rem;color:var(--on-dark-muted)}
+.eco-flow{display:flex;justify-content:center;gap:14px clamp(12px,3vw,40px);margin-top:56px;flex-wrap:wrap;font-size:.86rem;color:var(--on-dark-muted)}
+.eco-flow span{display:flex;align-items:center;gap:10px}
+.eco-flow .lucide{color:var(--lime);width:16px;height:16px}
+@media (max-width:900px){.eco{grid-template-columns:1fr}.eco-core{margin:-14px auto;width:180px;height:180px}}
+.journey{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+.journey::before{content:"";position:absolute;top:31px;inset-inline:10%;height:1px;background:var(--line-2)}
+.journey .prog{position:absolute;top:31px;inset-inline-start:10%;height:2px;background:var(--forest-3);width:0;transition:width 2.2s var(--ease)}
+.journey.in .prog{width:80%}
+.jstep{text-align:center;padding:0 12px;position:relative}
+.jstep .dot{width:62px;height:62px;border-radius:50%;background:var(--ivory);border:1px solid var(--line-2);display:grid;place-items:center;margin:0 auto 22px;color:var(--forest);position:relative;transition:background .5s,color .5s,border-color .5s}
+.journey.in .jstep .dot{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.journey.in .jstep:nth-child(3) .dot{transition-delay:.4s}.journey.in .jstep:nth-child(4) .dot{transition-delay:.8s}.journey.in .jstep:nth-child(5) .dot{transition-delay:1.2s}.journey.in .jstep:nth-child(6) .dot{transition-delay:1.6s}
+.jstep small{font-family:var(--f-display);color:var(--bronze);font-size:.76rem}
+.jstep h3{font-size:1.02rem;margin:4px 0 6px}
+.jstep p{font-size:.88rem;color:var(--muted)}
+@media (max-width:860px){
+  .journey{grid-template-columns:1fr}
+  .journey::before{top:0;bottom:30px;inset-inline-start:30px;inset-inline-end:auto;width:1px;height:auto}
+  .journey .prog{top:0;inset-inline-start:30px;width:2px;height:0;transition:height 2.2s var(--ease)}
+  .journey.in .prog{width:2px;height:80%}
+  .jstep{display:grid;grid-template-columns:62px 1fr;gap:18px;text-align:start;padding:0 0 30px}
+  .jstep .dot{margin:0}
+}
+.demo-grid{display:grid;grid-template-columns:400px 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.device{background:#0E1712;border-radius:42px;padding:10px;box-shadow:0 50px 90px -40px rgba(10,20,15,.6);max-width:380px;margin-inline:auto;width:100%}
+.device .phone-screen{border-radius:33px;height:auto;min-height:680px}
+.device .lcard{margin:0 14px;padding:20px}
+.device .lcard .pts{font-size:2.4rem}
+.pts.bump{animation:bump .6s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.prog-bar{height:5px;border-radius:5px;background:rgba(239,237,227,.12);margin-top:14px;overflow:hidden;position:relative;z-index:1}
+.prog-bar i{display:block;height:100%;background:var(--lime);border-radius:5px;transition:width .8s var(--ease)}
+.prog-txt{font-size:.68rem;color:var(--on-dark-muted);margin-top:6px;position:relative;z-index:1}
+.app-tabs{display:flex;gap:4px;margin:16px 14px 0;background:var(--cream);padding:4px;border-radius:99px}
+.app-tabs button{flex:1;min-height:40px;border-radius:99px;font-size:.8rem;font-family:var(--f-display);color:var(--muted);transition:all .25s}
+.app-tabs button[aria-selected=true]{background:var(--ivory);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.app-panel{padding:14px;flex:1}
+.rw{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;text-align:start;transition:border-color .25s,background .25s;min-height:62px}
+.rw:hover:not(:disabled){border-color:var(--line-2)}
+.rw[aria-pressed=true]{border-color:var(--forest-3);background:rgba(126,138,102,.08)}
+.rw:disabled{opacity:.5;cursor:not-allowed}
+.rw .ic{width:38px;height:38px;border-radius:11px;background:var(--cream);display:grid;place-items:center;color:var(--forest);flex-shrink:0}
+.rw>span:nth-child(2){min-width:0}
+.rw b{display:block;font-weight:500;font-size:.86rem;color:var(--ink);font-family:var(--f-display)}
+.rw small{font-size:.72rem;color:var(--muted)}
+.rw .cost{margin-inline-start:auto;font-family:var(--f-display);font-size:.8rem;color:var(--forest-3);white-space:nowrap}
+.rw .chk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;flex-shrink:0}
+.rw[aria-pressed=true] .chk{background:var(--forest-3);border-color:var(--forest-3);color:#fff}
+.rw .chk .lucide{width:12px;height:12px;stroke-width:3;opacity:0}
+.rw[aria-pressed=true] .chk .lucide{opacity:1}
+.redeem-btn{width:100%;margin-top:6px;white-space:normal;text-align:center;padding-block:8px}
+.redeem-btn:disabled{opacity:.4;cursor:not-allowed}
+.hist{list-style:none;font-size:.8rem}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);animation:enter .5s var(--ease)}
+.hist li span:last-child{font-family:var(--f-display);direction:ltr}
+.hist .plus{color:var(--forest-3)}.hist .minus{color:var(--bronze)}
+.ptoast{position:absolute;top:44px;inset-inline:12px;background:var(--ink);color:var(--on-dark);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:.78rem;transform:translateY(-160%);transition:transform .5s var(--ease);z-index:4}
+.ptoast.show{transform:none}
+.ptoast .ic{width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.ptoast .ic .lucide{width:15px;height:15px}
+.voucher{position:absolute;inset:0;background:rgba(14,23,18,.6);display:grid;place-items:end center;z-index:5;opacity:0;visibility:hidden;transition:all .35s}
+.voucher.show{opacity:1;visibility:visible}
+.voucher-in{background:var(--ivory);width:100%;border-radius:26px 26px 0 0;padding:22px 20px 26px;text-align:center;transform:translateY(100%);transition:transform .5s var(--ease)}
+.voucher.show .voucher-in{transform:none}
+.voucher .qr{width:120px;height:120px;margin:14px auto;display:grid;grid-template-columns:repeat(9,1fr);gap:2px;padding:8px;border:1px solid var(--line);border-radius:12px}
+.voucher .qr i{background:var(--ink);border-radius:1px}
+.voucher .qr i.o{background:transparent}
+.voucher h4{font-size:1.05rem}
+.voucher p{font-size:.78rem;color:var(--muted)}
+.voucher .code{font-family:var(--f-display);letter-spacing:.2em;font-size:.95rem;margin:4px 0 14px;color:var(--ink);direction:ltr}
+.demo-side h2{margin:14px 0 18px}
+.demo-actions{display:grid;gap:10px;margin-top:32px}
+.act{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--ivory);text-align:start;transition:border-color .25s,transform .25s var(--ease);min-height:72px}
+.act:hover{border-color:var(--ink);transform:translateX(-4px)}
+.act .ic{width:42px;height:42px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--forest);flex-shrink:0}
+.act b{font-family:var(--f-display);font-weight:500;display:block;color:var(--ink)}
+.act small{color:var(--muted);font-size:.84rem}
+.act .lucide.arrow{margin-inline-start:auto;color:var(--muted)}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted);margin-top:24px;padding:14px 16px;border-radius:var(--r);background:rgba(169,129,79,.08);border:1px solid rgba(169,129,79,.18)}
+.note .lucide{color:var(--bronze);width:18px;height:18px;margin-top:4px}
+.dark .note{color:var(--on-dark-muted);background:rgba(201,218,126,.06);border-color:rgba(201,218,126,.15)}
+.dark .note .lucide{color:var(--lime)}
+@media (max-width:960px){.demo-grid{grid-template-columns:1fr}.demo-side{order:-1}}
+@media (max-width:380px){.device{border-radius:34px;padding:7px}.device .phone-screen{border-radius:28px}}
+.app{background:var(--ivory);color:var(--text);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:220px minmax(0,1fr);box-shadow:0 60px 120px -60px rgba(0,0,0,.7)}
+.app-side{background:var(--cream);padding:20px 14px;border-inline-end:1px solid var(--line);min-width:0}
+.app-side .brand{font-size:.82rem;margin-bottom:24px;padding:0 6px}
+.app-side .brand-mark{width:28px;height:28px;border-radius:8px}
+.side-nav{display:grid;gap:2px}
+.side-nav button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:.86rem;color:var(--muted);text-align:start;min-height:44px;transition:all .2s;font-family:var(--f-display)}
+.side-nav button:hover{color:var(--ink)}
+.side-nav button[aria-selected=true]{background:var(--ivory);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side-nav .lucide{width:17px;height:17px}
+.side-foot{margin-top:28px;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+.side-foot b{display:block;color:var(--ink);font-family:var(--f-display);font-weight:500;font-size:.8rem}
+.app-main{padding:22px;min-width:0}
+.app-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.app-head h3{font-size:1.1rem;color:var(--ink)}
+.app-head p{font-size:.8rem;color:var(--muted)}
+.seg{display:flex;background:var(--cream);padding:3px;border-radius:10px;border:1px solid var(--line)}
+.seg button{padding:6px 14px;border-radius:8px;font-size:.8rem;min-height:38px;color:var(--muted);font-family:var(--f-display)}
+.seg button[aria-pressed=true]{background:var(--ivory);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpi{padding:16px;border-inline-start:1px solid var(--line);min-width:0}
+.kpi:first-child{border-inline-start:0}
+.kpi small{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi small .lucide{width:14px;height:14px}
+.kpi .v{font-family:var(--f-display);font-size:1.55rem;font-weight:600;color:var(--ink);line-height:1.4}
+.kpi .d{font-size:.74rem;color:var(--forest-3);font-family:var(--f-display)}
+.kpi .d.neg{color:var(--bronze)}
+.panels{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.panel h4{font-size:.9rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;color:var(--ink)}
+.panel h4 small{font-family:var(--f-body);font-weight:400;font-size:.74rem;color:var(--muted)}
+.chart-wrap{position:relative}
+.chart{width:100%;height:200px;display:block;overflow:visible;touch-action:pan-y}
+.chart .grid line{stroke:var(--line);stroke-dasharray:3 4}
+.chart .area{fill:url(#ga)}
+.chart .line{fill:none;stroke:var(--forest-3);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chart .line2{fill:none;stroke:var(--bronze);stroke-width:1.6;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.chart .hit{fill:transparent;cursor:crosshair}
+.chart .hl{stroke:var(--ink);stroke-width:1;opacity:0;vector-effect:non-scaling-stroke}
+.axis{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-top:4px}
+.hd{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--ivory);border:2px solid var(--forest-3);transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on-dark);font-size:.72rem;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.legend{display:flex;gap:16px;font-size:.74rem;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:14px;height:2px;background:var(--forest-3)}
+.legend i.b{background:var(--bronze)}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut{width:120px;height:120px;flex-shrink:0}
+.donut circle{fill:none;stroke-width:14}
+.donut .seg-a{stroke:var(--forest-3);transition:stroke-dasharray 1s var(--ease)}
+.donut .bg{stroke:var(--stone)}
+.dl{font-size:.78rem;display:grid;gap:8px;min-width:0}
+.dl div{display:flex;gap:8px;align-items:center}
+.dl i{width:8px;height:8px;border-radius:2px;background:var(--forest-3)}
+.dl i.s{background:var(--stone)}
+.dl b{font-family:var(--f-display);font-weight:500}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem;min-width:480px}
+.tbl th{text-align:start;font-weight:500;color:var(--muted);font-size:.74rem;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .who{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.av{width:30px;height:30px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font-family:var(--f-display);font-size:.72rem;color:var(--forest)}
+.pill{font-size:.7rem;padding:3px 9px;border-radius:99px;background:var(--cream);border:1px solid var(--line);white-space:nowrap}
+.pill.g{background:rgba(126,138,102,.15);border-color:transparent;color:var(--forest)}
+.pill.b{background:rgba(169,129,79,.12);border-color:transparent;color:#7A5A33}
+.blist{display:grid;gap:12px}
+.blist>div{font-size:.8rem}
+.blist .lbl{display:flex;justify-content:space-between;margin-bottom:5px;gap:8px}
+.blist .lbl b{font-family:var(--f-display);font-weight:500}
+.blist .bar{height:6px;background:var(--cream);border-radius:6px;overflow:hidden}
+.blist .bar i{display:block;height:100%;background:var(--forest-3);border-radius:6px;transition:width 1s var(--ease)}
+.view{display:none}
+.view.on{display:block;animation:enter .5s var(--ease)}
+.camp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.camp .panel .v{font-family:var(--f-display);font-size:1.4rem;font-weight:600;color:var(--ink)}
+.camp .panel p{font-size:.78rem;color:var(--muted)}
+.funnel{display:grid;gap:8px;margin-top:10px}
+.funnel div{height:34px;border-radius:8px;background:var(--forest-3);color:#fff;font-size:.74rem;display:flex;align-items:center;justify-content:space-between;padding:0 10px;transition:width 1s var(--ease);min-width:150px;gap:8px}
+.funnel div:nth-child(2){background:var(--olive)}.funnel div:nth-child(3){background:var(--bronze)}
+@media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.app-side{border-inline-end:0;border-bottom:1px solid var(--line);padding:10px}.app-side .brand,.side-foot{display:none}.side-nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}.side-nav button{white-space:nowrap}.panels{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-inline-start:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.app-main{padding:14px}.kpi{padding:12px}.kpi .v{font-size:1.2rem}.camp{grid-template-columns:1fr}.app-head{flex-direction:column;align-items:stretch}.seg button{flex:1}}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.bx{border-radius:var(--r-lg);padding:clamp(22px,3vw,34px);border:1px solid var(--line);background:var(--ivory);position:relative;overflow:hidden}
+.bx h3{margin:12px 0 8px}
+.bx p{color:var(--muted);font-size:.94rem;max-width:44ch}
+.bx-a{grid-column:span 7;background:var(--ink);color:var(--on-dark);border:0;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.bx-a h3{color:var(--on-dark)}.bx-a p{color:var(--on-dark-muted)}
+.bx-b{grid-column:span 5}
+.bx-c{grid-column:span 5;background:var(--stone);border:0}
+.bx-d{grid-column:span 7}
+.flist{list-style:none;margin-top:18px;font-size:.9rem}
+.flist li{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line-dark);gap:10px}
+.flist .lucide{width:16px;height:16px;color:var(--lime)}
+.mini-card{background:var(--forest);border-radius:16px;padding:18px;border:1px solid var(--line-dark);transform:rotate(-3deg);transition:transform .6s var(--ease)}
+.bx-a:hover .mini-card{transform:rotate(0)}
+.mini-card small{color:var(--on-dark-muted);font-size:.72rem}
+.mini-card b{display:block;font-family:var(--f-display);font-weight:500}
+.segs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.segs span{font-size:.8rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line-2);display:flex;gap:6px;align-items:center}
+.segs span b{font-family:var(--f-display);font-weight:500;color:var(--forest-3)}
+.msg{margin-top:18px;background:var(--ivory);border-radius:14px;padding:14px;font-size:.84rem;border:1px solid var(--line);max-width:340px}
+.msg .h{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid var(--line)}
+.ops div{padding:16px 0 0;border-inline-start:1px solid var(--line);padding-inline-start:14px}
+.ops div:first-child{border-inline-start:0;padding-inline-start:0}
+.ops .lucide{color:var(--forest-3)}
+.ops b{display:block;font-family:var(--f-display);font-weight:500;margin-top:8px;font-size:.92rem}
+.ops small{color:var(--muted);font-size:.8rem}
+.fine{font-size:.76rem!important;margin-top:12px}
+@media (max-width:900px){.bx-a,.bx-b,.bx-c,.bx-d{grid-column:span 12}.bx-a{grid-template-columns:1fr}}
+@media (max-width:560px){.ops{grid-template-columns:1fr 1fr}.ops div:nth-child(3){border-inline-start:0;padding-inline-start:0}.ops div{padding-bottom:12px}}
+.ind{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:start}
+.ind-list{list-style:none;border-top:1px solid var(--line)}
+.ind-list button{width:100%;display:flex;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);text-align:start;font-family:var(--f-display);font-size:1.06rem;color:var(--muted);transition:color .25s,padding .35s var(--ease);min-height:56px}
+.ind-list button:hover{color:var(--ink)}
+.ind-list button[aria-selected=true]{color:var(--ink);padding-inline-start:14px}
+.ind-list .go{opacity:0;transition:opacity .25s;color:var(--bronze)}
+.ind-list button[aria-selected=true] .go{opacity:1}
+.ind-list small{font-family:var(--f-body);font-size:.78rem;color:var(--muted);margin-inline-start:auto}
+.ind-show{position:sticky;top:110px}
+.ind-img{aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;position:relative;background:var(--forest)}
+.ind-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.82);transition:opacity .5s,transform 1.4s var(--ease)}
+.ind-img img.swap{opacity:0;transform:scale(1.04)}
+.ind-img .fb{position:absolute;inset:0;display:none;place-items:center;color:var(--lime)}
+.ind-img.failed .fb{display:grid}
+.ind-img.failed img{display:none}
+.ind-img .fb .lucide{width:56px;height:56px;stroke-width:1}
+.ind-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,34,28,.55),transparent 50%)}
+.ind-img .cap{position:absolute;bottom:18px;inset-inline-start:20px;color:var(--on-dark);z-index:1;font-family:var(--f-display);font-size:.84rem;display:flex;gap:8px;align-items:center}
+.ind-body{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.ind-body h3{font-size:1.2rem;margin-bottom:6px}
+.ind-body p{color:var(--muted);font-size:.94rem}
+.ind-mech{border-inline-start:2px solid var(--lime-2);padding-inline-start:16px;font-size:.9rem}
+.ind-mech b{display:block;font-family:var(--f-display);font-weight:500;color:var(--ink);margin-bottom:4px;font-size:.84rem}
+.ind-mech ul{list-style:none;display:grid;gap:4px;color:var(--muted)}
+.fade{animation:enter .55s var(--ease)}
+@media (max-width:900px){.ind{grid-template-columns:1fr}.ind-show{position:static;order:-1}}
+@media (max-width:560px){.ind-body{grid-template-columns:1fr}.ind-list small{display:none}}
+.sim{display:grid;grid-template-columns:1fr 1.1fr;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.sim-in{padding:clamp(22px,4vw,44px);background:var(--ivory);display:grid;gap:28px;align-content:start}
+.field-r label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--f-display);font-size:.92rem;color:var(--ink);margin-bottom:12px}
+.field-r output{font-size:1.15rem;font-weight:600;color:var(--forest-3);white-space:nowrap}
+.field-r small{display:block;color:var(--muted);font-size:.78rem;margin-top:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to left,var(--forest-3) var(--p,50%),var(--stone) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ivory);border:2px solid var(--forest-3);margin-top:-11px;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .2s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--stone)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--forest-3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ivory);border:2px solid var(--forest-3)}
+.sim-out{background:var(--ink);color:var(--on-dark);padding:clamp(22px,4vw,44px);display:flex;flex-direction:column}
+.sim-out small{color:var(--on-dark-muted);font-size:.84rem}
+.big{font-family:var(--f-display);font-size:clamp(2rem,5vw,3.4rem);font-weight:600;color:var(--lime);line-height:1.25;margin:6px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big span{font-size:.36em;color:var(--on-dark-muted);font-weight:400;margin-inline-start:8px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dark);border-radius:14px;overflow:hidden;margin-top:28px}
+.scen div{background:var(--forest);padding:16px;min-width:0}
+.scen b{display:block;font-family:var(--f-display);font-size:1.05rem;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.scen small{font-size:.74rem}
+.cmp{margin-top:28px;display:grid;gap:12px;font-size:.82rem}
+.cmp .lbl{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;color:var(--on-dark-muted)}
+.cmp .lbl b{font-family:var(--f-display);font-weight:500;color:var(--on-dark)}
+.cmp .bar{height:10px;border-radius:10px;background:rgba(255,255,255,.06);overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:10px;background:var(--on-dark-muted);transition:width .8s var(--ease)}
+.cmp .bar i.l{background:var(--lime)}
+@media (max-width:900px){.sim{grid-template-columns:1fr}}
+@media (max-width:480px){.scen{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.road>div{padding:28px 0 8px;border-inline-start:1px solid var(--line);padding-inline:24px}
+.road>div:first-child{border-inline-start:0;padding-inline-start:0}
+.road h3{font-size:1.1rem;margin:12px 0}
+.road ul{list-style:none;display:grid;gap:14px}
+.road li{display:flex;gap:10px;font-size:.92rem;color:var(--muted)}
+.road li .lucide{width:17px;height:17px;margin-top:5px;color:var(--olive)}
+.road li b{color:var(--ink);font-weight:500;display:block}
+@media (max-width:860px){.road{grid-template-columns:1fr}.road>div{border-inline-start:0;padding-inline:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
+.q-shell{display:grid;grid-template-columns:280px minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:var(--ivory);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(21,34,28,.35)}
+.q-aside{background:var(--forest);color:var(--on-dark);padding:32px 26px}
+.q-aside h3{color:var(--on-dark);font-size:1.05rem;margin-bottom:6px}
+.q-aside p{font-size:.84rem;color:var(--on-dark-muted)}
+.q-steps{list-style:none;margin-top:30px;display:grid;gap:4px}
+.q-steps li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:.88rem;color:var(--on-dark-muted);font-family:var(--f-display)}
+.q-steps .d{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;font-size:.76rem;transition:all .3s;flex-shrink:0}
+.q-steps li.cur{color:var(--on-dark)}
+.q-steps li.cur .d{border-color:var(--lime);color:var(--lime)}
+.q-steps li.done .d{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.q-main{padding:clamp(20px,4vw,44px);min-width:0;display:flex;flex-direction:column}
+.q-bar{height:3px;background:var(--stone);border-radius:3px;margin-bottom:28px;overflow:hidden}
+.q-bar i{display:block;height:100%;background:var(--forest-3);transition:width .6s var(--ease)}
+.q-step{display:none}
+.q-step.on{display:block;animation:stepIn .5s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(-18px)}}
+.q-step>small{font-family:var(--f-display);color:var(--bronze);font-size:.8rem}
+.q-step h3{font-size:1.35rem;margin:4px 0 6px;outline:0}
+.q-step>p{color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f label{display:block;font-family:var(--f-display);font-size:.86rem;margin-bottom:8px;color:var(--ink)}
+.f label .opt{color:var(--muted);font-weight:400;font-size:.78rem}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--ivory);font-size:16px;transition:border-color .2s,box-shadow .2s}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236E7369' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-inline-end:40px}
+.f textarea{min-height:96px;resize:vertical;line-height:1.7}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--forest-3);box-shadow:0 0 0 3px rgba(62,99,82,.14)}
+.f.err input,.f.err select{border-color:#B4533A}
+.f .em{color:#9A4430;font-size:.78rem;margin-top:6px;display:none;align-items:center;gap:6px}
+.f.err .em{display:flex}
+.f .em .lucide{width:14px;height:14px}
+.f input[type=tel],.f input[type=email]{direction:ltr;text-align:right}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line-2);border-radius:var(--r);text-align:start;transition:all .25s var(--ease);min-height:60px;background:var(--ivory)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--forest-3);background:rgba(126,138,102,.1)}
+.chip .ic{width:36px;height:36px;border-radius:10px;background:var(--cream);display:grid;place-items:center;color:var(--forest);transition:all .25s;flex-shrink:0}
+.chip[aria-pressed=true] .ic{background:var(--forest-3);color:var(--ivory)}
+.chip span{font-size:.9rem;font-family:var(--f-display)}
+.group-err{color:#9A4430;font-size:.8rem;margin-top:10px;display:none;gap:6px;align-items:center}
+.group-err.show{display:flex}
+.q-nav{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:32px}
+.q-nav .btn[hidden]{display:none}
+.q-nav #qNext{margin-inline-start:auto}
+.review{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.review div{display:grid;grid-template-columns:150px 1fr auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;align-items:center}
+.review div:last-child{border-bottom:0}
+.review dt{color:var(--muted);font-size:.82rem}
+.review dd{color:var(--ink);overflow-wrap:anywhere}
+.review button{color:var(--forest-3);font-size:.8rem;font-family:var(--f-display);min-height:40px;padding:0 6px}
+.result .head{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.result .head .ic{width:52px;height:52px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.rec{border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:14px}
+.rec h4{font-size:1rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rec ul{list-style:none;display:grid;gap:8px;font-size:.9rem;color:var(--muted)}
+.rec li{display:flex;gap:10px}
+.rec li .lucide{width:16px;height:16px;margin-top:5px;color:var(--forest-3)}
+.rec.plan{background:var(--ink);color:var(--on-dark);border:0}
+.rec.plan h4{color:var(--lime)}
+.rec.plan p{color:var(--on-dark-muted);font-size:.92rem}
+.res-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-wa{background:var(--forest-3);color:var(--ivory)}.btn-wa:hover{background:var(--forest-2)}.btn-wa:disabled{opacity:.7;cursor:progress}
+.wa-ok{display:flex;gap:14px;margin-top:18px;padding:18px;border-radius:var(--r);background:rgba(201,218,126,.18);border:1px solid rgba(126,138,102,.35);animation:stepIn .5s var(--ease)}
+.wa-ok[hidden]{display:none}
+.wa-ok .ic{width:40px;height:40px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.wa-ok b{font-family:var(--f-display);font-weight:500;color:var(--ink)}.wa-ok p{font-size:.9rem;color:var(--muted)}
+.wa-ok .sub{margin-top:6px;font-size:.84rem}.wa-ok a{color:var(--forest-3);text-decoration:underline;font-family:var(--f-display);display:inline-block;padding:8px 0}
+@media (max-width:900px){.q-shell{grid-template-columns:minmax(0,1fr)}.q-aside{padding:16px 20px}.q-aside p,.q-aside h3{display:none}.q-steps{margin:0;display:flex;justify-content:space-between}.q-steps li span:last-child{display:none}}
+@media (max-width:600px){.fgrid{grid-template-columns:1fr}.review div{grid-template-columns:1fr auto;gap:2px 12px}.review dt{grid-column:1/-1}.q-nav .btn{flex:1}.res-actions .btn{flex:1 1 140px}}
+.faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(32px,6vw,96px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;font-family:var(--f-display);font-size:1.04rem;color:var(--ink);min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex-shrink:0;transition:transform .35s var(--ease),background .3s}
+.faq details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+.faq .ans p{color:var(--muted);padding-bottom:22px;max-width:62ch;animation:enter .45s var(--ease)}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+.cta{padding-block:clamp(80px,12vw,160px);overflow:hidden}
+.cta-in{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.cta h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.25;font-weight:600}
+.cta h2 span{color:var(--lime)}
+.cta .ring-deco{position:absolute;width:640px;height:640px;border-radius:50%;border:1px solid var(--line-dark);inset-inline-end:-220px;top:-220px;pointer-events:none}
+.cta .ring-deco::after{content:"";position:absolute;inset:80px;border-radius:50%;border:1px solid rgba(201,218,126,.15)}
+.cta-side p{color:var(--on-dark-muted);margin-bottom:24px}
+.cta-side .row{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:820px){.cta-in{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--on-dark-muted);border-top:1px solid var(--line-dark);padding:56px 0 28px;font-size:.88rem}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.ft .brand{color:var(--on-dark);margin-bottom:14px}
+.ft h4{color:var(--on-dark);font-size:.86rem;margin-bottom:14px;font-weight:500}
+.ft ul{list-style:none;display:grid;gap:8px}
+.ft a:hover{color:var(--on-dark)}
+.ft-b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line-dark);font-size:.8rem}
+@media (max-width:820px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطّي إلى المحتوى</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="الصفحة الرئيسية"><span class="brand-mark"><i></i></span><span data-brand>حلول الولاء وتجربة العملاء</span></a>
+    <nav aria-label="التنقل الرئيسي">
+      <ul class="nav-links">
+        <li><a href="#problem">التحدي</a></li>
+        <li><a href="#how">كيف يعمل</a></li>
+        <li><a href="#demo">التجربة</a></li>
+        <li><a href="#dashboard">لوحة التحكم</a></li>
+        <li><a href="#industries">القطاعات</a></li>
+        <li><a href="#simulator">المحاكي</a></li>
+        <li><a href="#faq">الأسئلة</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#consult" class="btn btn-primary">اطلب استشارة</a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="top"><span class="brand"><span class="brand-mark"><i></i></span><span data-brand>حلول الولاء وتجربة العملاء</span></span><button class="close" id="menuClose" aria-label="إغلاق القائمة"><i data-lucide="x"></i></button></div>
+  <ul>
+    <li style="transition-delay:.05s"><a href="#problem">التحدي <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.1s"><a href="#how">كيف يعمل <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.15s"><a href="#demo">جرّب بطاقة الولاء <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.2s"><a href="#dashboard">لوحة التحكم <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.25s"><a href="#industries">القطاعات <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.3s"><a href="#simulator">محاكي الأثر <i data-lucide="arrow-left"></i></a></li>
+    <li style="transition-delay:.35s"><a href="#faq">الأسئلة الشائعة <i data-lucide="arrow-left"></i></a></li>
+  </ul>
+  <a href="#consult" class="btn btn-lime" style="width:100%">اطلب استشارة لنشاطك</a>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow enter">منصة ولاء رقمي للأعمال</span>
+      <h1 class="display enter" style="animation-delay:.1s;margin-top:18px">خلّي كل زيارة<br>سبب <em>لزيارة تانية</em>.</h1>
+      <p class="lead enter" style="animation-delay:.2s">برنامج ولاء رقمي يحوّل العميل اللي جه مرة لعلاقة مستمرة: يكافئه بطريقة بسيطة، يوريك مين بيرجع وليه، ويساعدك توصل له بالعرض المناسب في الوقت المناسب.</p>
+      <div class="hero-ctas enter" style="animation-delay:.3s">
+        <a href="#demo" class="btn btn-primary">جرّب التجربة <i data-lucide="arrow-left" class="arrow"></i></a>
+        <a href="#consult" class="btn btn-ghost">اطلب استشارة لنشاطك</a>
+      </div>
+      <div class="hero-meta enter" style="animation-delay:.4s">
+        <span><i data-lucide="qr-code"></i>انضمام بمسح QR</span>
+        <span><i data-lucide="smartphone"></i>بدون تحميل تطبيق</span>
+        <span><i data-lucide="git-branch"></i>يدعم أكثر من فرع</span>
+      </div>
+    </div>
+    <div class="stage enter" style="animation-delay:.25s" aria-hidden="true">
+      <div class="stage-bg"></div>
+      <div class="layer phone" data-depth="0.6">
+        <div class="phone-screen">
+          <div class="notch"></div>
+          <div class="ps-top"><div><span>أهلاً بعودتك</span><b>سارة م.</b></div><i data-lucide="bell" style="width:18px;height:18px"></i></div>
+          <div class="lcard">
+            <div class="row"><div><small>رصيدك</small><div class="pts num">١٬٢٤٠</div></div><div style="text-align:left"><small>المستوى</small><b style="font-family:var(--f-display);font-weight:500;font-size:.8rem">ذهبي</b></div></div>
+            <div class="stamps" id="heroStamps"></div>
+            <div class="prog-txt">باقي ٢ زيارة على مشروب مجاني</div>
+          </div>
+          <div class="ps-sec"><h5>مكافآت متاحة</h5>
+            <div class="mini-rw"><span class="ic"><i data-lucide="coffee"></i></span><div><b>مشروب مجاني</b><span>أي حجم</span></div><span class="p">٨٠٠</span></div>
+            <div class="mini-rw"><span class="ic"><i data-lucide="cake-slice"></i></span><div><b>حلى مع طلبك</b><span>من الفترينة</span></div><span class="p">٥٠٠</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="layer toast" data-depth="1.2"><span class="ic"><i data-lucide="sparkles"></i></span><div><b>+٤٠ نقطة</b><span>اتضافت لزيارتك النهارده</span></div></div>
+      <div class="layer dash-chip" data-depth="0.9">
+        <div class="t"><span>عملاء عائدون · ٣٠ يوم</span><i data-lucide="trending-up" style="width:14px;height:14px"></i></div>
+        <div class="v num">٦٢٪<small>+٤ نقاط</small></div>
+        <div class="bars"><i style="height:40%;animation-delay:.9s"></i><i style="height:55%;animation-delay:1s"></i><i style="height:48%;animation-delay:1.1s"></i><i style="height:66%;animation-delay:1.2s"></i><i style="height:58%;animation-delay:1.3s"></i><i class="hi" style="height:82%;animation-delay:1.4s"></i><i class="hi" style="height:74%;animation-delay:1.5s"></i></div>
+      </div>
+      <span class="illus"><i data-lucide="info"></i>واجهة توضيحية ببيانات افتراضية</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="problem">
+  <div class="wrap problem-grid">
+    <div class="problem-sticky rv">
+      <span class="eyebrow">التحدي</span>
+      <h2 class="h2" style="margin:14px 0 18px">أغلب العملاء مش بيمشوا لأنهم مش مبسوطين. بيمشوا لأن مفيش سبب يرجعوا.</h2>
+      <p class="lead">العلاقة مع العميل بتتبني بين الزيارات، مش بس أثناءها. ومن غير أداة واضحة، اللحظة دي بتضيع.</p>
+      <div class="compare">
+        <div class="old"><div class="paper" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></div><h4><i data-lucide="file-x"></i>الكارت الورقي</h4><ul><li><i data-lucide="minus"></i>بيضيع أو يتنسي في البيت</li><li><i data-lucide="minus"></i>مفيش أي بيانات عن العميل</li><li><i data-lucide="minus"></i>سهل تقليده</li></ul></div>
+        <div class="new"><div class="paper" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></div><h4><i data-lucide="smartphone"></i>البطاقة الرقمية</h4><ul><li><i data-lucide="check"></i>دايماً على موبايل العميل</li><li><i data-lucide="check"></i>كل زيارة بتتسجل</li><li><i data-lucide="check"></i>تقدر تتواصل وتكافئ</li></ul></div>
+      </div>
+    </div>
+    <ol class="problem-list">
+      <li class="rv"><span class="n">٠١</span><div><h3>العميل بييجي مرة… ومبيرجعش</h3><p>تجربة كويسة لوحدها مش كفاية. من غير حافز واضح أو تذكير، الزيارة الأولى بتبقى الأخيرة.</p></div></li>
+      <li class="rv"><span class="n">٠٢</span><div><h3>الكروت الورقية بتضيع</h3><p>كارت الأختام بيتنسي في جيب أو يترمي، ومعاه بيضيع تقدّم العميل وحماسه.</p></div></li>
+      <li class="rv"><span class="n">٠٣</span><div><h3>مش واضح مين عميلك الحقيقي</h3><p>مين بييجي كل أسبوع؟ مين بطّل ييجي؟ من غير بيانات، القرارات بتبقى تخمين.</p></div></li>
+      <li class="rv"><span class="n">٠٤</span><div><h3>العروض مش بتوصل للشخص الصح</h3><p>خصم عام للكل بيكلّفك كتير ونتيجته غير مضمونة، لأنه مش موجّه لحد بعينه.</p></div></li>
+      <li class="rv"><span class="n">٠٥</span><div><h3>العلاقة مع العميل مش بتتدار</h3><p>الموظف بيعرف العميل الدائم، بس المعرفة دي مش متسجلة في أي مكان ولا بتنتقل بين الفروع.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec dark" id="concept">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">الفكرة</span><h2 class="h2" style="margin-top:14px">ثلاث أطراف، ونظام واحد يربطهم.</h2></div><p class="lead">العميل بياخد تجربة بسيطة وممتعة، وأنت بتاخد وضوح وتحكم، وبينكم علاقة بتكبر مع كل زيارة.</p></div>
+    <div class="eco">
+      <div class="eco-node rv" data-d="1"><span class="ic"><i data-lucide="user-round"></i></span><h3 class="h3">العميل</h3><p>بطاقة على موبايله، بيشوف نقاطه ومكافآته في أي وقت.</p><ul><li>انضمام في ثواني</li><li>تقدّم واضح نحو المكافأة</li><li>عروض تناسبه</li></ul></div>
+      <div class="eco-core rv" data-d="2" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><span class="orb"><i></i></span><span class="orb o2"><i></i></span><div class="c"><b>العلاقة</b><span>زيارة ← مكافأة ← عودة</span></div></div>
+      <div class="eco-node rv" data-d="3"><span class="ic"><i data-lucide="store"></i></span><h3 class="h3">النشاط التجاري</h3><p>لوحة تحكم بتوريك مين عملاءك وإزاي بيتفاعلوا.</p><ul><li>إعداد البرنامج بقواعدك</li><li>تقارير وسلوك العملاء</li><li>حملات موجّهة</li></ul></div>
+    </div>
+    <div class="eco-flow rv"><span><i data-lucide="scan-line"></i>العميل يمسح</span><span><i data-lucide="plus-circle"></i>يجمع</span><span><i data-lucide="gift"></i>يستبدل</span><span><i data-lucide="bar-chart-3"></i>أنت تفهم</span><span><i data-lucide="send"></i>تتواصل</span><span><i data-lucide="repeat"></i>هو يرجع</span></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">كيف يعمل</span><h2 class="h2" style="margin-top:14px">رحلة العميل في خمس لحظات.</h2></div><p class="lead">من أول مسح للكود لحد ما يبقى عميل دائم، كل خطوة مصممة إنها تبقى أسهل من اللي قبلها.</p></div>
+    <div class="journey" id="journey">
+      <span class="prog"></span>
+      <div class="jstep"><span class="dot"><i data-lucide="qr-code"></i></span><div><small>اللحظة ١</small><h3>يمسح الكود</h3><p>كود QR على الكاونتر أو الطاولة أو الفاتورة.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="user-plus"></i></span><div><small>اللحظة ٢</small><h3>ينضم للبرنامج</h3><p>الاسم ورقم الموبايل. من غير تحميل تطبيق.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="stamp"></i></span><div><small>اللحظة ٣</small><h3>يجمع نقاط أو أختام</h3><p>مع كل زيارة أو مشتريات، حسب القواعد اللي تحددها.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="gift"></i></span><div><small>اللحظة ٤</small><h3>يستبدل مكافأته</h3><p>يختار المكافأة ويوريها للموظف للتأكيد.</p></div></div>
+      <div class="jstep"><span class="dot"><i data-lucide="heart-handshake"></i></span><div><small>اللحظة ٥</small><h3>العلاقة تكبر</h3><p>أنت بتعرفه أكتر، وهو عنده سبب يرجع.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="demo">
+  <div class="wrap demo-grid">
+    <div class="rv">
+      <div class="device">
+        <div class="phone-screen" id="demoScreen">
+          <div class="notch"></div>
+          <div class="ptoast" id="ptoast" role="status" aria-live="polite"><span class="ic"><i data-lucide="sparkles"></i></span><div><b id="ptoastT" style="font-family:var(--f-display);font-weight:500;display:block"></b><span id="ptoastS" style="color:var(--on-dark-muted)"></span></div></div>
+          <div class="ps-top"><div><span>محمصة الحي · بطاقة الولاء</span><b>أحمد خالد</b></div><i data-lucide="bell" style="width:18px;height:18px"></i></div>
+          <div class="lcard">
+            <div class="row"><div><small>رصيد النقاط</small><div class="pts num" id="pts">٦٤٠</div></div><div style="text-align:left"><small>المستوى</small><b style="font-family:var(--f-display);font-weight:500;font-size:.86rem" id="tier">فضي</b></div></div>
+            <div class="stamps" id="stamps" role="img" aria-label="الأختام"></div>
+            <div class="prog-bar"><i id="tierBar"></i></div>
+            <div class="prog-txt" id="tierTxt"></div>
+          </div>
+          <div class="app-tabs" role="tablist" aria-label="أقسام البطاقة">
+            <button role="tab" aria-selected="true" data-tab="rewards" id="t-rewards" aria-controls="p-rewards">المكافآت</button>
+            <button role="tab" aria-selected="false" data-tab="history" id="t-history" aria-controls="p-history">السجل</button>
+          </div>
+          <div class="app-panel" role="tabpanel" id="p-rewards" aria-labelledby="t-rewards">
+            <div id="rewards"></div>
+            <button class="btn btn-primary redeem-btn" id="redeemBtn" disabled>اختر مكافأة</button>
+          </div>
+          <div class="app-panel" role="tabpanel" id="p-history" aria-labelledby="t-history" hidden><ul class="hist" id="hist"></ul></div>
+          <div class="voucher" id="voucher" role="dialog" aria-modal="true" aria-labelledby="vT">
+            <div class="voucher-in">
+              <h4 id="vT">جاهزة للاستبدال</h4><p id="vS"></p>
+              <div class="qr" id="qr" aria-hidden="true"></div>
+              <div class="code" id="vCode"></div>
+              <p>اعرض الكود ده للموظف لتأكيد المكافأة</p>
+              <button class="btn btn-primary" style="width:100%;margin-top:14px" id="vClose">تم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-side rv" data-d="1">
+      <span class="eyebrow">تجربة العميل · تفاعلية</span>
+      <h2 class="h2">جرّب البطاقة بنفسك، زي ما عميلك هيشوفها.</h2>
+      <p class="lead">سجّل زيارة، شوف النقاط بتزيد والأختام بتكتمل، اختار مكافأة واستبدلها. كل ده على صفحة ويب في موبايل العميل.</p>
+      <div class="demo-actions">
+        <button class="act" id="addVisit"><span class="ic"><i data-lucide="scan-line"></i></span><span><b>سجّل زيارة جديدة</b><small>+١ ختم و+٨٠ نقطة، كأن الموظف مسح الكود</small></span><i data-lucide="arrow-left" class="arrow"></i></button>
+        <button class="act" id="addBonus"><span class="ic"><i data-lucide="megaphone"></i></span><span><b>أرسل عرض نقاط مضاعفة</b><small>إشعار من النشاط للعميل</small></span><i data-lucide="arrow-left" class="arrow"></i></button>
+        <button class="act" id="resetDemo"><span class="ic"><i data-lucide="rotate-ccw"></i></span><span><b>إعادة التجربة</b><small>ارجع للرصيد الأول</small></span><i data-lucide="arrow-left" class="arrow"></i></button>
+      </div>
+      <div class="note"><i data-lucide="info"></i><span>عرض توضيحي يعمل داخل الصفحة فقط، ببيانات افتراضية لنشاط وعميل غير حقيقيين. لا يتم حفظ أو إرسال أي بيانات.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="dashboard">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">لوحة صاحب النشاط</span><h2 class="h2" style="margin-top:14px">كل اللي محتاج تعرفه عن عملاءك، في شاشة واحدة.</h2></div><p class="lead">بدّل بين الأقسام والفترات الزمنية، ومرّر على الرسم البياني لتفاصيل كل نقطة.</p></div>
+    <div class="app rv">
+      <aside class="app-side">
+        <div class="brand"><span class="brand-mark"><i></i></span>لوحة التحكم</div>
+        <div class="side-nav" role="tablist" aria-label="أقسام اللوحة">
+          <button role="tab" aria-selected="true" data-view="overview"><i data-lucide="layout-dashboard"></i>نظرة عامة</button>
+          <button role="tab" aria-selected="false" data-view="customers"><i data-lucide="users"></i>العملاء</button>
+          <button role="tab" aria-selected="false" data-view="campaigns"><i data-lucide="megaphone"></i>الحملات</button>
+          <button role="tab" aria-selected="false" data-view="branches"><i data-lucide="building-2"></i>الفروع</button>
+        </div>
+        <div class="side-foot"><b>محمصة الحي</b>٣ فروع · بيانات توضيحية</div>
+      </aside>
+      <div class="app-main">
+        <div class="app-head">
+          <div><h3 id="viewTitle">نظرة عامة</h3><p>كل الفروع · بيانات توضيحية</p></div>
+          <div class="seg" role="group" aria-label="الفترة الزمنية">
+            <button aria-pressed="false" data-period="7">٧ أيام</button>
+            <button aria-pressed="true" data-period="30">٣٠ يوم</button>
+            <button aria-pressed="false" data-period="90">٩٠ يوم</button>
+          </div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="view on" data-v="overview">
+          <div class="panels">
+            <div class="panel"><h4>نشاط الولاء <small id="chartSub">زيارات مسجلة يومياً</small></h4>
+              <div class="chart-wrap" id="chartWrap"><svg class="chart" id="chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="رسم بياني للزيارات المسجلة والاستبدال"></svg><span class="hd" id="hd"></span><div class="tip" id="tip"></div></div>
+              <div class="axis" id="axis"></div>
+              <div class="legend"><span><i></i>زيارات مسجلة</span><span><i class="b"></i>استبدال مكافآت</span></div>
+            </div>
+            <div class="panel"><h4>العملاء العائدون</h4>
+              <div class="donut-wrap"><svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="48"/><circle class="seg-a" id="donutA" cx="60" cy="60" r="48" stroke-dasharray="0 302" transform="rotate(-90 60 60)" stroke-linecap="round"/><text x="60" y="67" text-anchor="middle" font-family="Alexandria" font-size="20" font-weight="600" fill="#15221C" id="donutT"></text></svg>
+              <div class="dl"><div><i></i>عائدون <b id="dlA"></b></div><div><i class="s"></i>زيارة واحدة <b id="dlB"></b></div></div></div>
+              <h4 style="margin-top:18px">أعلى المكافآت استبدالاً</h4>
+              <div class="blist" id="topRewards"></div>
+            </div>
+          </div>
+        </div>
+        <div class="view" data-v="customers">
+          <div class="panel" style="margin-top:14px"><h4>آخر نشاط للعملاء <small>أسماء افتراضية</small></h4>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>العميل</th><th>آخر زيارة</th><th>الزيارات</th><th>النقاط</th><th>الشريحة</th></tr></thead><tbody id="custRows"></tbody></table></div>
+          </div>
+        </div>
+        <div class="view" data-v="campaigns">
+          <div class="camp" style="margin-top:14px" id="campCards"></div>
+          <div class="panel" style="margin-top:14px"><h4>مسار حملة «وحشتنا» <small>للعملاء اللي غابوا +٣٠ يوم</small></h4><div class="funnel" id="funnel"></div></div>
+        </div>
+        <div class="view" data-v="branches">
+          <div class="panel" style="margin-top:14px"><h4>الزيارات المسجلة حسب الفرع</h4><div class="blist" id="branchBars"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note rv" style="max-width:720px"><i data-lucide="info"></i><span>كل الأرقام والأسماء في اللوحة افتراضية لغرض التوضيح فقط، ولا تمثل نتائج عملاء حقيقيين.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">القدرات</span><h2 class="h2" style="margin-top:14px">أدوات أقل تعقيداً، وتأثير أوضح.</h2></div><p class="lead">أربع مجموعات بتغطي دورة العلاقة مع العميل كاملة، من أول ختم لحد التقرير الشهري.</p></div>
+    <div class="bento">
+      <div class="bx bx-a rv">
+        <div><i data-lucide="wallet-cards" style="color:var(--lime)"></i><h3 class="h3">إدارة الولاء</h3><p>اختار النظام اللي يناسب نشاطك: نقاط، أختام، أو الاتنين.</p>
+          <ul class="flist"><li><i data-lucide="credit-card"></i>بطاقات رقمية</li><li><i data-lucide="coins"></i>نقاط على المشتريات</li><li><i data-lucide="stamp"></i>أختام على الزيارات</li><li><i data-lucide="gift"></i>مكافآت واستبدال</li></ul></div>
+        <div class="mini-card" aria-hidden="true"><small>بطاقة الأختام</small><b>كل ١٠ زيارات = مشروب مجاني</b><div class="stamps" id="miniStamps"></div></div>
+      </div>
+      <div class="bx bx-b rv" data-d="1"><i data-lucide="users-round" style="color:var(--forest-3)"></i><h3 class="h3">فهم العملاء</h3><p>ملف لكل عميل بسجل زياراته ونشاطه، وتقسيم لشرائح تقدر تتواصل معاها.</p>
+        <div class="segs"><span>عملاء دائمون <b>٣١٢</b></span><span>جدد هذا الشهر <b>١٨٤</b></span><span>غابوا +٣٠ يوم <b>٩٦</b></span><span>قريبين من مكافأة <b>٥٧</b></span></div>
+        <p class="fine">أرقام توضيحية</p>
+      </div>
+      <div class="bx bx-c rv"><i data-lucide="megaphone" style="color:var(--forest-3)"></i><h3 class="h3">التسويق</h3><p>حملات وكوبونات وعروض موجهة لشريحة محددة بدل خصم عام للكل.</p>
+        <div class="msg"><div class="h"><span>إشعار · محمصة الحي</span><span>الآن</span></div>وحشتنا يا أحمد! نقاطك مضاعفة على أي مشروب لحد الخميس.</div>
+        <p class="fine">الإرسال عبر SMS أو واتساب يعتمد على مزوّد خارجي.</p>
+      </div>
+      <div class="bx bx-d rv" data-d="1"><i data-lucide="briefcase-business" style="color:var(--forest-3)"></i><h3 class="h3">إدارة النشاط</h3><p>تحكم في الفروع والموظفين وقواعد البرنامج من مكان واحد، مع صلاحيات لكل دور.</p>
+        <div class="ops"><div><i data-lucide="building-2"></i><b>الفروع</b><small>أداء كل فرع لوحده</small></div><div><i data-lucide="id-card"></i><b>الموظفين</b><small>صلاحيات وسجل عمليات</small></div><div><i data-lucide="file-bar-chart"></i><b>التقارير</b><small>أسبوعية وشهرية</small></div><div><i data-lucide="sliders-horizontal"></i><b>الإعدادات</b><small>قواعد النقاط والمكافآت</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="industries">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">القطاعات</span><h2 class="h2" style="margin-top:14px">نفس الفكرة، بتتشكل حسب طبيعة نشاطك.</h2></div><p class="lead">الولاء في الكافيه غير الجيم. اختار القطاع وشوف إزاي البرنامج ممكن يشتغل فيه.</p></div>
+    <div class="ind">
+      <ul class="ind-list rv" role="tablist" aria-label="القطاعات" id="indList"></ul>
+      <div class="ind-show rv" data-d="1" id="indShow" role="tabpanel">
+        <div class="ind-img" id="indImg"><img id="indPic" alt="" width="1200" height="900"><span class="fb"><i data-lucide="image"></i></span><span class="cap" id="indCap"></span></div>
+        <div class="ind-body" id="indBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="simulator">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">محاكي الأثر</span><h2 class="h2" style="margin-top:14px">احسبها بأرقامك، بشكل تقريبي.</h2></div><p class="lead">حرّك القيم واعرف أثر زيادة بسيطة في الزيارات المتكررة على الإيراد. حساب افتراضي يساعدك تفكر، مش وعد بنتيجة.</p></div>
+    <div class="sim rv">
+      <div class="sim-in">
+        <div class="field-r"><label for="sCust">متوسط العملاء يومياً <output id="oCust" class="num"></output></label><input type="range" id="sCust" min="10" max="600" step="5" value="120"></div>
+        <div class="field-r"><label for="sTicket">متوسط قيمة الفاتورة (جنيه) <output id="oTicket" class="num"></output></label><input type="range" id="sTicket" min="20" max="1500" step="10" value="150"></div>
+        <div class="field-r"><label for="sLift">تحسّن افتراضي في الزيارات المتكررة <output id="oLift" class="num"></output></label><input type="range" id="sLift" min="1" max="25" step="1" value="5"><small>نسبة زيارات إضافية من عملاء حاليين بيرجعوا أكتر.</small></div>
+        <div class="field-r"><label for="sDays">أيام التشغيل شهرياً <output id="oDays" class="num"></output></label><input type="range" id="sDays" min="10" max="31" step="1" value="26"></div>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <small>إيراد شهري إضافي تقديري</small>
+        <div class="big"><b id="rMonth" style="font-weight:inherit">0</b><span>جنيه / شهر</span></div>
+        <small id="rVisits"></small>
+        <div class="scen">
+          <div><small>سيناريو متحفظ</small><b id="rLow"></b><small>نصف النسبة</small></div>
+          <div><small>السيناريو المُدخل</small><b id="rMid"></b><small id="rMidL"></small></div>
+          <div><small>تقدير سنوي</small><b id="rYear"></b><small>× ١٢ شهر</small></div>
+        </div>
+        <div class="cmp">
+          <div><div class="lbl"><span>الإيراد الشهري الحالي التقديري</span><b id="cNow"></b></div><div class="bar"><i id="bNow"></i></div></div>
+          <div><div class="lbl"><span>مع التحسّن الافتراضي</span><b id="cNew"></b></div><div class="bar"><i class="l" id="bNew"></i></div></div>
+        </div>
+        <div class="note"><i data-lucide="calculator"></i><span>المعادلة: العملاء × أيام التشغيل × قيمة الفاتورة × نسبة التحسّن. النتائج افتراضية بالكامل ولا تمثل ضماناً، والنتيجة الفعلية تعتمد على نشاطك وطريقة تطبيق البرنامج.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="integrations">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">المحافظ الرقمية والتكاملات</span><h2 class="h2" style="margin-top:14px">بوضوح: إيه الأساسي، وإيه محتاج إعداد إضافي.</h2></div><p class="lead">بعض التجارب بتعتمد على أطراف خارجية أو تطوير مخصص. بنفرّقها بوضوح عشان قرارك يبقى مبني على الواقع.</p></div>
+    <div class="road rv">
+      <div><span class="tag live"><i data-lucide="check" style="width:13px;height:13px"></i>القدرات الأساسية</span><h3>جوهر البرنامج</h3><ul>
+        <li><i data-lucide="credit-card"></i><span><b>بطاقة ولاء على الويب</b>تفتح من متصفح الموبايل بدون تطبيق</span></li>
+        <li><i data-lucide="qr-code"></i><span><b>انضمام بكود QR</b>للكاونتر والطاولات والفواتير</span></li>
+        <li><i data-lucide="bar-chart-3"></i><span><b>لوحة تحكم وتقارير</b>للعملاء والزيارات والمكافآت</span></li></ul></div>
+      <div><span class="tag">يحتاج إعداداً أو مزوّداً</span><h3>تكاملات اختيارية</h3><ul>
+        <li><i data-lucide="wallet"></i><span><b>Apple Wallet و Google Wallet</b>يتطلب حسابات مطوّر وإعداد شهادات</span></li>
+        <li><i data-lucide="message-square"></i><span><b>رسائل SMS وواتساب</b>عبر مزوّد رسائل معتمد وبتكلفة منفصلة</span></li>
+        <li><i data-lucide="receipt"></i><span><b>ربط نظام الكاشير</b>حسب النظام المستخدم وإتاحة الربط فيه</span></li></ul></div>
+      <div><span class="tag soon">قيد الدراسة</span><h3>تجارب مستقبلية</h3><ul>
+        <li><i data-lucide="nfc"></i><span><b>تجارب NFC</b>تسجيل الزيارة بلمسة للموبايل</span></li>
+        <li><i data-lucide="map-pin"></i><span><b>إشعارات حسب القرب</b>تعتمد على دعم المحافظ وموافقة العميل</span></li>
+        <li><i data-lucide="book-open"></i><span><b>منيو وكتالوج رقمي متصل</b>مرتبط بالمكافآت والعروض</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="consult">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">استشارة لنشاطك</span><h2 class="h2" style="margin-top:14px">أربع خطوات، وتوصية مبدئية مبنية على إجاباتك.</h2></div><p class="lead">جاوب عن نشاطك والتحديات اللي بتواجهها، وهتطلع لك خطة مقترحة تقدر تنسخها أو تحملها أو تبعتها.</p></div>
+    <div class="q-shell rv">
+      <aside class="q-aside">
+        <h3>استشارة مبدئية</h3><p>حوالي دقيقتين. في الآخر هتتجهز رسالة واتساب بإجاباتك، وأنت اللي تضغط إرسال.</p>
+        <ol class="q-steps" id="qSteps">
+          <li class="cur"><span class="d">١</span><span>عن نشاطك</span></li>
+          <li><span class="d">٢</span><span>التحديات</span></li>
+          <li><span class="d">٣</span><span>القدرات المطلوبة</span></li>
+          <li><span class="d">٤</span><span>بيانات التواصل</span></li>
+          <li><span class="d">٥</span><span>المراجعة</span></li>
+        </ol>
+      </aside>
+      <div class="q-main">
+        <div class="q-bar" aria-hidden="true"><i id="qBar" style="width:20%"></i></div>
+        <form id="qForm" novalidate>
+          <div class="q-step on" data-step="0">
+            <small>الخطوة ١ من ٥</small><h3>عرّفنا على نشاطك</h3><p>معلومات أساسية تساعدنا نفهم حجم وطبيعة النشاط.</p>
+            <div class="fgrid">
+              <div class="f"><label for="bName">اسم النشاط</label><input id="bName" name="bName" autocomplete="organization" required><span class="em"><i data-lucide="alert-circle"></i>اكتب اسم النشاط</span></div>
+              <div class="f"><label for="bType">نوع النشاط</label><select id="bType" name="bType" required><option value="">اختر</option><option>كافيه</option><option>مطعم</option><option>محمصة قهوة</option><option>متجر تجزئة</option><option>صالون حلاقة</option><option>صالون تجميل</option><option>جيم</option><option>نشاط آخر</option></select><span class="em"><i data-lucide="alert-circle"></i>اختر نوع النشاط</span></div>
+              <div class="f"><label for="bBranches">عدد الفروع</label><select id="bBranches" name="bBranches" required><option value="">اختر</option><option>فرع واحد</option><option>٢ – ٣ فروع</option><option>٤ – ١٠ فروع</option><option>أكثر من ١٠</option></select><span class="em"><i data-lucide="alert-circle"></i>اختر عدد الفروع</span></div>
+              <div class="f"><label for="bVolume">عدد العملاء يومياً تقريباً</label><select id="bVolume" name="bVolume" required><option value="">اختر</option><option>أقل من ٥٠</option><option>٥٠ – ١٥٠</option><option>١٥٠ – ٤٠٠</option><option>أكثر من ٤٠٠</option></select><span class="em"><i data-lucide="alert-circle"></i>اختر العدد التقريبي</span></div>
+            </div>
+          </div>
+          <div class="q-step" data-step="1">
+            <small>الخطوة ٢ من ٥</small><h3>إيه أكتر حاجة بتواجهك؟</h3><p>اختار كل اللي ينطبق.</p>
+            <div class="chips" data-group="challenges">
+              <button type="button" class="chip" aria-pressed="false" data-v="retention"><span class="ic"><i data-lucide="user-minus"></i></span><span>العملاء مش بيرجعوا</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="data"><span class="ic"><i data-lucide="database"></i></span><span>مفيش بيانات عن العملاء</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="paper"><span class="ic"><i data-lucide="file-x"></i></span><span>بنستخدم كروت ورقية</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="marketing"><span class="ic"><i data-lucide="megaphone-off"></i></span><span>التسويق مش بيجيب تفاعل</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="offers"><span class="ic"><i data-lucide="ticket-percent"></i></span><span>صعوبة إدارة العروض</span></button>
+            </div>
+            <p class="group-err" id="err-challenges" role="alert"><i data-lucide="alert-circle"></i>اختار تحدي واحد على الأقل</p>
+          </div>
+          <div class="q-step" data-step="2">
+            <small>الخطوة ٣ من ٥</small><h3>إيه اللي محتاجه من المنصة؟</h3><p>اختار القدرات اللي تهمك.</p>
+            <div class="chips" data-group="needs">
+              <button type="button" class="chip" aria-pressed="false" data-v="cards"><span class="ic"><i data-lucide="credit-card"></i></span><span>بطاقات ولاء رقمية</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="points"><span class="ic"><i data-lucide="coins"></i></span><span>نقاط ومكافآت</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="crm"><span class="ic"><i data-lucide="users"></i></span><span>إدارة العملاء</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="campaigns"><span class="ic"><i data-lucide="send"></i></span><span>حملات تسويقية</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="analytics"><span class="ic"><i data-lucide="bar-chart-3"></i></span><span>تحليلات وتقارير</span></button>
+              <button type="button" class="chip" aria-pressed="false" data-v="branches"><span class="ic"><i data-lucide="building-2"></i></span><span>إدارة الفروع</span></button>
+            </div>
+            <p class="group-err" id="err-needs" role="alert"><i data-lucide="alert-circle"></i>اختار قدرة واحدة على الأقل</p>
+          </div>
+          <div class="q-step" data-step="3">
+            <small>الخطوة ٤ من ٥</small><h3>نتواصل معاك إزاي؟</h3><p>البيانات دي للتواصل بخصوص الاستشارة فقط.</p>
+            <div class="fgrid">
+              <div class="f"><label for="cName">الاسم</label><input id="cName" name="cName" autocomplete="name" required><span class="em"><i data-lucide="alert-circle"></i>اكتب اسمك</span></div>
+              <div class="f"><label for="cPhone">رقم الموبايل</label><input id="cPhone" name="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1X XXXX XXXX" required><span class="em"><i data-lucide="alert-circle"></i>اكتب رقم صحيح (٨ – ١٥ رقم)</span></div>
+              <div class="f" style="grid-column:1/-1"><label for="cEmail">البريد الإلكتروني <span class="opt">(اختياري)</span></label><input id="cEmail" name="cEmail" type="email" autocomplete="email" placeholder="name@example.com"><span class="em"><i data-lucide="alert-circle"></i>صيغة البريد غير صحيحة</span></div>
+              <div class="f" style="grid-column:1/-1"><label for="cNotes">ملاحظات إضافية <span class="opt">(اختياري)</span></label><textarea id="cNotes" name="cNotes" rows="3" maxlength="600" placeholder="أي تفاصيل تحب نعرفها قبل الاستشارة"></textarea></div>
+            </div>
+          </div>
+          <div class="q-step" data-step="4">
+            <small>الخطوة ٥ من ٥</small><h3>راجع إجاباتك</h3><p>تقدر تعدّل أي خطوة قبل ما نجهّز التوصية.</p>
+            <dl class="review" id="review"></dl>
+          </div>
+          <div class="q-step" data-step="5" id="resultStep"></div>
+          <div class="q-nav" id="qNav">
+            <button type="button" class="btn btn-ghost" id="qPrev" hidden><i data-lucide="arrow-right"></i>السابق</button>
+            <button type="button" class="btn btn-primary" id="qNext">التالي<i data-lucide="arrow-left" class="arrow"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ivory" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv"><span class="eyebrow">أسئلة شائعة</span><h2 class="h2" style="margin:14px 0 16px">إجابات مباشرة.</h2><p class="lead">لو سؤالك مش موجود، اكتبه مع طلب الاستشارة.</p></div>
+    <div class="faq rv" data-d="1">
+      <details><summary>يعني إيه برنامج ولاء رقمي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>بديل للكارت الورقي: العميل عنده بطاقة على موبايله بتجمع نقاط أو أختام مع كل زيارة أو شراء، ويستبدلها بمكافآت. وأنت بتشوف كل النشاط ده في لوحة تحكم.</p></div></details>
+      <details><summary>هل العميل محتاج يحمّل تطبيق؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>لا. البطاقة بتفتح كصفحة ويب من متصفح الموبايل بعد مسح كود QR. إضافتها لمحفظة Apple أو Google تكامل اختياري يحتاج إعداد إضافي.</p></div></details>
+      <details><summary>الانضمام بكود QR بيشتغل إزاي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>بتحط الكود على الكاونتر أو الطاولة أو الفاتورة. العميل يمسحه بكاميرا الموبايل، يكتب اسمه ورقمه، وبطاقته تبقى جاهزة في ثواني.</p></div></details>
+      <details><summary>هل يدعم أكثر من فرع؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>أيوه. نفس البطاقة بتشتغل في كل الفروع، وتقدر تشوف أداء كل فرع لوحده وتحدد صلاحيات الموظفين في كل فرع.</p></div></details>
+      <details><summary>هل البطاقة ممكن تكون بهوية نشاطي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>أيوه، الشعار والألوان واسم البرنامج والمكافآت كلها بتتظبط حسب هويتك.</p></div></details>
+      <details><summary>أقدر أدير المكافآت بنفسي؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>أيوه، من لوحة التحكم بتحدد المكافآت وتكلفتها بالنقاط أو الأختام، وتوقفها أو تعدلها في أي وقت.</p></div></details>
+      <details><summary>هل المحافظ الرقمية متاحة؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>تكامل Apple Wallet و Google Wallet اختياري ويتطلب إعداد حسابات وشهادات خاصة بكل منصة. بنوضح المتطلبات أثناء الاستشارة.</p></div></details>
+      <details><summary>إزاي أطلب استشارة؟<span class="pm"><i data-lucide="plus"></i></span></summary><div class="ans"><p>كمّل الاستبيان في قسم <a href="#consult" style="text-decoration:underline">الاستشارة</a>. في الآخر هيفتح واتساب برسالة جاهزة فيها كل إجاباتك، وتضغط إرسال.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta dark">
+  <span class="ring-deco" aria-hidden="true"></span>
+  <div class="wrap cta-in">
+    <h2 class="rv">ابدأ ببناء علاقة<br><span>أقوى مع عملائك.</span></h2>
+    <div class="cta-side rv" data-d="1"><p>استشارة مبدئية بدون التزام، نفهم فيها نشاطك ونقترح برنامج ولاء يناسبه.</p><div class="row"><a href="#consult" class="btn btn-lime">اطلب استشارة <i data-lucide="arrow-left" class="arrow"></i></a><a href="#demo" class="btn btn-ghost">جرّب البطاقة</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><div class="brand"><span class="brand-mark"><i></i></span><span data-brand>حلول الولاء وتجربة العملاء</span></div><p style="max-width:36ch">منصة ولاء رقمي تساعد الأنشطة التجارية على مكافأة عملائها وفهمهم وبناء علاقة مستمرة معهم.</p></div>
+      <div><h4>الموقع</h4><ul><li><a href="#problem">التحدي</a></li><li><a href="#how">كيف يعمل</a></li><li><a href="#industries">القطاعات</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
+      <div><h4>المنتج</h4><ul><li><a href="#demo">بطاقة الولاء</a></li><li><a href="#dashboard">لوحة التحكم</a></li><li><a href="#capabilities">القدرات</a></li><li><a href="#integrations">التكاملات</a></li></ul></div>
+      <div><h4>تواصل</h4><ul><li>البريد: [يُضاف لاحقاً]</li><li>الهاتف: [يُضاف لاحقاً]</li><li><a href="#consult">طلب استشارة</a></li></ul></div>
+    </div>
+    <div class="ft-b"><span>© <span id="yr"></span> <span data-brand>حلول الولاء وتجربة العملاء</span>. جميع الحقوق محفوظة.</span><span>كل البيانات المعروضة في الموقع توضيحية.</span></div>
+  </div>
+</footer>
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ar=n=>Math.round(n).toLocaleString('ar-EG');
+const icons=()=>{if(window.lucide)lucide.createIcons()};
+const CONTACT_EMAIL=''; // ضع هنا بريد استقبال طلبات الاستشارة الحقيقي
+const BRAND='حلول الولاء وتجربة العملاء'; // غيّر الاسم هنا ليتغير في كل الصفحة
+$$('[data-brand]').forEach(e=>e.textContent=BRAND);
+
+/* nav */
+const nav=$('#nav');const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mm=$('#mobileMenu'),mb=$('#menuBtn');
+const setMenu=o=>{mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?$('#menuClose'):mb).focus({preventScroll:true})};
+mb.onclick=()=>setMenu(true);$('#menuClose').onclick=()=>setMenu(false);
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mm.classList.contains('open'))setMenu(false);if($('#voucher').classList.contains('show'))closeVoucher()});
+const links=$$('.nav-links a');
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{const s=$(l.getAttribute('href'));s&&secObs.observe(s)});
+
+/* reveal */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv,#journey').forEach(el=>rvObs.observe(el));
+
+/* hero parallax */
+const stage=$('.stage');
+if(!RM&&matchMedia('(pointer:fine)').matches){
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    $$('.layer',stage).forEach(l=>{const d=+l.dataset.depth;l.style.transform=`translate(${x*-16*d}px,${y*-16*d}px)`})});
+  stage.addEventListener('pointerleave',()=>$$('.layer',stage).forEach(l=>l.style.transform=''));
+}
+const mkStamps=(el,n,tot=10)=>{el.innerHTML=Array.from({length:tot},(_,i)=>`<span class="stamp${i<n?' on':''}">${i<n?'<i data-lucide="coffee"></i>':''}</span>`).join('');el.setAttribute&&el.setAttribute('aria-label',`${ar(n)} من ${ar(tot)} أختام`)};
+mkStamps($('#heroStamps'),8);mkStamps($('#miniStamps'),6);
+
+/* loyalty demo */
+const REWARDS=[{id:'drink',n:'مشروب مجاني',d:'أي مشروب، أي حجم',c:800,i:'coffee'},{id:'dessert',n:'حلى مع طلبك',d:'من الفترينة',c:500,i:'cake-slice'},{id:'beans',n:'خصم ٢٠٪ على البن',d:'عبوة ٢٥٠ جم',c:1200,i:'bean'},{id:'friend',n:'مشروب لصديق',d:'مع أي طلب',c:1000,i:'users'}];
+const init=()=>({pts:640,stamps:6,hist:[['زيارة · فرع المعادي','+٨٠'],['زيارة · فرع الزمالك','+٨٠'],['انضمام للبرنامج','+١٠٠']]});
+let st=init(),sel=null,mult=1;
+const tiers=[[0,'فضي',1000],[1000,'ذهبي',2500],[2500,'بلاتيني',null]];
+function renderDemo(bump){
+  const p=$('#pts');p.textContent=ar(st.pts);if(bump&&!RM){p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
+  mkStamps($('#stamps'),st.stamps);
+  const t=tiers.filter(t=>st.pts>=t[0]).pop();$('#tier').textContent=t[1];
+  $('#tierBar').style.width=(t[2]?Math.min(100,(st.pts-t[0])/(t[2]-t[0])*100):100)+'%';
+  $('#tierTxt').textContent=(t[2]?`باقي ${ar(t[2]-st.pts)} نقطة على المستوى التالي`:'وصلت لأعلى مستوى')+` · ${ar(10-st.stamps)} أختام على مشروب مجاني`;
+  $('#rewards').innerHTML=REWARDS.map(r=>`<button type="button" class="rw" aria-pressed="${sel===r.id}" data-id="${r.id}" ${st.pts<r.c?'disabled':''}><span class="ic"><i data-lucide="${r.i}"></i></span><span><b>${r.n}</b><small>${st.pts<r.c?`ينقصك ${ar(r.c-st.pts)} نقطة`:r.d}</small></span><span class="cost">${ar(r.c)}</span><span class="chk"><i data-lucide="check"></i></span></button>`).join('');
+  $$('#rewards .rw').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.id?null:b.dataset.id;renderDemo();$(`#rewards [data-id="${b.dataset.id}"]`).focus()});
+  const rb=$('#redeemBtn'),r=REWARDS.find(r=>r.id===sel);rb.disabled=!r;rb.textContent=r?`استبدل «${r.n}» · ${ar(r.c)} نقطة`:'اختر مكافأة';
+  $('#hist').innerHTML=st.hist.map(h=>`<li><span>${h[0]}</span><span class="${h[1][0]==='+'?'plus':'minus'}">${h[1]}</span></li>`).join('');
+  icons();
+}
+let tt;function toast(t,s){$('#ptoastT').textContent=t;$('#ptoastS').textContent=s;const e=$('#ptoast');e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2800)}
+let raf;function countTo(from,to){st.pts=to;cancelAnimationFrame(raf);if(RM){renderDemo(true);return}renderDemo(false);const p=$('#pts'),t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/650);p.textContent=ar(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(f);else{p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}};raf=requestAnimationFrame(f)}
+$('#addVisit').onclick=()=>{const add=80*mult,from=st.pts;st.stamps++;let extra='';
+  if(st.stamps>=10){st.stamps=0;st.hist.unshift(['اكتمال بطاقة الأختام · مشروب مجاني','+١']);extra=' · اكتملت الأختام!'}
+  st.hist.unshift(['زيارة · فرع المعادي'+(mult>1?' (نقاط مضاعفة)':''),'+'+ar(add)]);mult=1;toast(`+${ar(add)} نقطة`,'تم تسجيل زيارتك'+extra);countTo(from,from+add)};
+$('#addBonus').onclick=()=>{mult=2;toast('نقاط مضاعفة على زيارتك الجاية','عرض من محمصة الحي · صالح لحد الخميس')};
+$('#resetDemo').onclick=()=>{st=init();sel=null;mult=1;renderDemo(true);toast('تمت إعادة التجربة','الرصيد رجع لـ ٦٤٠ نقطة')};
+$('#redeemBtn').onclick=()=>{const r=REWARDS.find(r=>r.id===sel);if(!r)return;const from=st.pts;st.hist.unshift(['استبدال · '+r.n,'−'+ar(r.c)]);sel=null;
+  const code=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+  $('#vCode').textContent=code.slice(0,3)+' '+code.slice(3);$('#vS').textContent=r.n;
+  const fin=(x,y)=>{for(const[ox,oy]of[[0,0],[6,0],[0,6]]){const dx=x-ox,dy=y-oy;if(dx>=0&&dx<3&&dy>=0&&dy<3)return !(dx===1&&dy===1)?1:2}return 0};
+  $('#qr').innerHTML=Array.from({length:81},(_,i)=>{const x=i%9,y=(i/9)|0,f=fin(x,y);const on=f?true:((code.charCodeAt(i%6)*(i+7))%5<2);return `<i class="${on?'':'o'}"></i>`}).join('');
+  countTo(from,from-r.c);$('#voucher').classList.add('show');setTimeout(()=>$('#vClose').focus(),50)};
+function closeVoucher(){$('#voucher').classList.remove('show');toast('تم الاستبدال بنجاح','استمتع بمكافأتك');$('#redeemBtn').focus()}
+$('#vClose').onclick=closeVoucher;
+$$('.app-tabs button').forEach(b=>b.onclick=()=>{$$('.app-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#p-rewards').hidden=b.dataset.tab!=='rewards';$('#p-history').hidden=b.dataset.tab!=='history'});
+renderDemo();
+
+/* dashboard */
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const DATA={};[7,30,90].forEach(p=>{const r=rng(p*97+11),n=p===90?13:p,base=p===90?960:p===7?150:140;const pts=Array.from({length:n},(_,i)=>Math.round(base+i*(base*.012)+(r()-.5)*base*.28));DATA[p]={pts,red:pts.map(v=>Math.round(v*(.15+r()*.08)))}});
+const KP={7:[[2480,'+٣٫١٪'],[58,'+٢'],[1124,'+٦٪'],[192,'+٤٪']],30:[[2640,'+٨٫٢٪'],[62,'+٤'],[4310,'+١١٪'],[786,'+٩٪']],90:[[3120,'+٢١٪'],[64,'+٧'],[12480,'+١٨٪'],[2210,'−٢٪']]};
+const kLab=[['users','إجمالي العملاء',''],['repeat','العملاء العائدون','٪'],['stamp','زيارات مسجلة',''],['gift','مكافآت مستبدلة','']];
+const DAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const ptLabel=i=>period===7?DAYS[i]:period===90?'الأسبوع '+ar(i+1):'يوم '+ar(i+1);
+let period=30;
+function animNum(el,to,suf=''){if(RM){el.textContent=ar(to)+suf;return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/800);el.textContent=ar(to*(1-Math.pow(1-k,3)))+suf;k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+function renderKpis(){$('#kpis').innerHTML=KP[period].map((k,i)=>`<div class="kpi"><small><i data-lucide="${kLab[i][0]}"></i>${kLab[i][1]}</small><div class="v num">٠</div><div class="d ${k[1][0]==='−'?'neg':''}">${k[1]} عن الفترة السابقة</div></div>`).join('');
+  $$('#kpis .v').forEach((v,i)=>animNum(v,KP[period][i][0],kLab[i][2]))}
+function renderChart(){const d=DATA[period],W=600,H=200,P=14,n=d.pts.length,max=Math.max(...d.pts)*1.12;
+  const X=i=>W-(P+i*(W-P*2)/(n-1)),Y=v=>H-P-(v/max)*(H-P*2); // RTL: time flows right to left
+  const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+  const lp=path(d.pts);
+  $('#chartSub').textContent=period===90?'زيارات مسجلة أسبوعياً':'زيارات مسجلة يومياً';
+  $('#chart').innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E6352" stop-opacity=".22"/><stop offset="1" stop-color="#3E6352" stop-opacity="0"/></linearGradient></defs><g class="grid">${[0,1,2,3].map(i=>`<line x1="${P}" x2="${W-P}" y1="${P+i*(H-P*2)/3}" y2="${P+i*(H-P*2)/3}"/>`).join('')}</g><path class="area" d="${lp}L${X(n-1)} ${H-P}L${X(0)} ${H-P}Z"/><path class="line" id="ln" d="${lp}"/><path class="line2" d="${path(d.red)}"/><line class="hl" id="hl" y1="${P}" y2="${H-P}"/><rect class="hit" x="0" y="0" width="${W}" height="${H}" id="hit"/>`;
+  $('#axis').innerHTML=[0,Math.floor((n-1)/2),n-1].map(i=>`<span>${ptLabel(i)}</span>`).join('');
+  const ln=$('#ln');if(!RM){ln.style.strokeDasharray='2000';ln.style.strokeDashoffset='2000';ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.4s cubic-bezier(.22,.8,.24,1)';ln.style.strokeDashoffset='0'}
+  const hit=$('#hit'),tip=$('#tip'),wrap=$('#chartWrap'),hd=$('#hd');
+  const mv=e=>{const r=wrap.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*W;let i=Math.round((W-P-sx)/((W-P*2)/(n-1)));i=Math.max(0,Math.min(n-1,i));
+    const px=X(i)/W*r.width,py=Y(d.pts[i])/H*r.height;
+    $('#hl').setAttribute('x1',X(i));$('#hl').setAttribute('x2',X(i));$('#hl').style.opacity=.25;hd.style.left=px+'px';hd.style.top=py+'px';hd.style.opacity=1;
+    tip.textContent=`${ptLabel(i)} · ${ar(d.pts[i])} زيارة · ${ar(d.red[i])} استبدال`;tip.style.opacity=1;
+    const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,px-tw/2))+'px';tip.style.top=Math.max(-30,py-44)+'px'};
+  const out=()=>{tip.style.opacity=0;$('#hl').style.opacity=0;hd.style.opacity=0};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',out);
+  const ret=KP[period][1][0];$('#donutA').setAttribute('stroke-dasharray',`${3.016*ret} 302`);$('#donutT').textContent=ar(ret)+'٪';$('#dlA').textContent=ar(ret)+'٪';$('#dlB').textContent=ar(100-ret)+'٪';
+  $('#topRewards').innerHTML=[['مشروب مجاني',46],['حلى مع الطلب',31],['خصم البن',23]].map(t=>`<div><div class="lbl"><span>${t[0]}</span><b>${ar(t[1])}٪</b></div><div class="bar"><i style="width:0" data-w="${t[1]*2}"></i></div></div>`).join('');
+  $('#branchBars').innerHTML=[['فرع المعادي',.42],['فرع الزمالك',.35],['فرع التجمع',.23]].map(b=>`<div><div class="lbl"><span>${b[0]}</span><b>${ar(KP[period][2][0]*b[1])} زيارة</b></div><div class="bar"><i style="width:0" data-w="${b[1]/.42*100}"></i></div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#dashboard .bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  const k=period/30;$('#campCards').innerHTML=[['نقاط مضاعفة الخميس',420*k,'عميل استخدم العرض'],['وحشتنا',96*k,'عميل استلم الرسالة'],['عيد ميلاد سعيد',38*k,'مكافأة اتبعتت']].map(c=>`<div class="panel"><p>${c[0]}</p><div class="v num">${ar(c[1])}</div><p>${c[2]}</p></div>`).join('');
+  $('#funnel').innerHTML=[['استلموا الرسالة',100,96],['فتحوا البطاقة',64,61],['رجعوا وزاروا',28,27]].map(x=>`<div style="width:${x[1]}%"><span>${x[0]}</span><b class="num">${ar(x[2]*k)}</b></div>`).join('');
+}
+const names=[['منى ع.','النهارده',24,1840,'دائم','g'],['يوسف ح.','امبارح',11,760,'دائم','g'],['ريم س.','من ٣ أيام',4,280,'جديد',''],['كريم م.','من ٣٤ يوم',9,520,'غائب','b'],['هالة ف.','النهارده',2,180,'جديد',''],['عمر ط.','من ٥ أيام',16,1120,'قريب من مكافأة','g']];
+$('#custRows').innerHTML=names.map(n=>`<tr><td><span class="who"><span class="av">${n[0][0]}</span>${n[0]}</span></td><td>${n[1]}</td><td class="num">${ar(n[2])}</td><td class="num">${ar(n[3])}</td><td><span class="pill ${n[5]}">${n[4]}</span></td></tr>`).join('');
+const titles={overview:'نظرة عامة',customers:'العملاء',campaigns:'الحملات',branches:'الفروع'};
+$$('.side-nav button').forEach(b=>b.onclick=()=>{$$('.side-nav button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===b.dataset.view));$('#viewTitle').textContent=titles[b.dataset.view];renderChart()});
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));period=+b.dataset.period;renderKpis();renderChart();icons()});
+let dashDone=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!dashDone){dashDone=true;renderKpis();renderChart();icons()}},{threshold:.15}).observe($('.app'));
+
+/* industries */
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&h=825&q=70`;
+const IND=[
+ {k:'كافيهات',s:'زيارات متكررة',i:'coffee',img:U('1501339847302-ac426a4a7cbb'),t:'الكافيه: عادة يومية تستاهل مكافأة',p:'عميل الكافيه ممكن ييجي كذا مرة في الأسبوع. بطاقة الأختام بتحوّل العادة دي لهدف واضح.',m:['ختم مع كل مشروب','المشروب العاشر مجاناً','عرض الصبح للعملاء الدائمين']},
+ {k:'مطاعم',s:'مناسبات وعائلات',i:'utensils',img:U('1517248135467-4c7edcad34c4'),t:'المطعم: من زيارة مناسبة لعادة شهرية',p:'نقاط على قيمة الفاتورة بتشجع على الطلبات الأكبر، ومكافأة عيد الميلاد بتعمل سبب للزيارة.',m:['نقاط حسب قيمة الفاتورة','مكافأة عيد الميلاد','عروض أيام الهدوء']},
+ {k:'محامص القهوة',s:'شراء دوري',i:'bean',img:U('1447933601403-0c6688de566e'),t:'المحمصة: تذكير في الوقت الصح',p:'لما تعرف العميل بيشتري كل قد إيه، تقدر تفكّره قبل ما البن يخلص.',m:['نقاط على كل عبوة','تجربة محصول جديد كمكافأة','تذكير دوري بالشراء']},
+ {k:'متاجر التجزئة',s:'إنفاق متغير',i:'shopping-bag',img:U('1441986300917-64674bd600d8'),t:'المتجر: مستويات بتكافئ الأوفى',p:'نظام مستويات (فضي، ذهبي، بلاتيني) بيدي العميل الدائم إحساس بالتميز.',m:['مستويات حسب الإنفاق','وصول مبكر للتخفيضات','كوبونات لشرائح محددة']},
+ {k:'صالونات الحلاقة',s:'كل ٢–٤ أسابيع',i:'scissors',img:U('1503951914875-452162b0f3f1'),t:'الحلاق: العميل اللي بيرجع في معاده',p:'الزيارة المنتظمة بتبقى أسهل لما يكون فيه تقدّم واضح وتذكير بسيط.',m:['ختم مع كل زيارة','خدمة إضافية بعد ٥ زيارات','تذكير بالموعد التالي']},
+ {k:'صالونات التجميل',s:'خدمات متعددة',i:'sparkles',img:U('1560066984-138dadb4c035'),t:'صالون التجميل: مكافأة تفتح خدمة جديدة',p:'المكافأة ممكن تكون فرصة لتجربة خدمة جديدة بدل خصم على نفس الخدمة.',m:['نقاط على كل خدمة','تجربة خدمة جديدة كمكافأة','مكافأة ترشيح صديقة']},
+ {k:'الجيم',s:'التزام واستمرارية',i:'dumbbell',img:U('1534438327276-14e5300c3a48'),t:'الجيم: مكافأة الالتزام مش بس الاشتراك',p:'تسجيل الحضور بنقاط بيشجع على الاستمرار، وبيوريك مين محتاج تشجيع قبل ما يبطّل.',m:['نقاط على الحضور','تحدّيات شهرية','تنبيه للأعضاء الغائبين']},
+ {k:'متاجر متخصصة',s:'عملاء شغوفين',i:'gem',img:U('1481437156560-3205f6a55735'),t:'المتجر المتخصص: مجتمع حول المنتج',p:'العميل الشغوف بيقدّر المعرفة والوصول المبكر أكتر من الخصم.',m:['وصول مبكر للمنتجات الجديدة','مكافآت حصرية','دعوات لفعاليات']}];
+let cur=-1;
+$('#indList').innerHTML=IND.map((d,i)=>`<li role="presentation"><button role="tab" aria-selected="false" tabindex="-1" data-i="${i}" aria-controls="indShow"><i data-lucide="${d.i}" style="width:18px;height:18px"></i>${d.k}<small>${d.s}</small><i data-lucide="arrow-left" class="go"></i></button></li>`).join('');
+const pic=$('#indPic'),box=$('#indImg');
+pic.onerror=()=>{box.classList.add('failed')};pic.onload=()=>{box.classList.remove('failed');pic.classList.remove('swap')};
+function showInd(i){if(i===cur)return;cur=i;const d=IND[i];$$('#indList button').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  pic.classList.add('swap');setTimeout(()=>{box.classList.remove('failed');pic.alt=d.t;pic.src=d.img},RM?0:220);
+  $('#indCap').innerHTML=`<i data-lucide="${d.i}" style="width:16px;height:16px"></i>${d.k}`;
+  $('#indBody').innerHTML=`<div class="fade"><h3>${d.t}</h3><p>${d.p}</p></div><div class="ind-mech fade"><b>أفكار للبرنامج</b><ul>${d.m.map(x=>`<li>— ${x}</li>`).join('')}</ul></div>`;icons()}
+$$('#indList button').forEach(b=>{b.onclick=()=>showInd(+b.dataset.i);b.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const n=(cur+(e.key==='ArrowDown'?1:-1)+IND.length)%IND.length;showInd(n);$$('#indList button')[n].focus()}}});
+showInd(0);
+setTimeout(()=>IND.forEach(d=>{const im=new Image();im.src=d.img}),2500);
+
+/* simulator */
+const S=['Cust','Ticket','Lift','Days'].map(k=>$('#s'+k));const disp={};
+function anim(el,to,fmt){const from=disp[el.id]??0;disp[el.id]=to;if(RM){el.textContent=fmt(to);return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/500);el.textContent=fmt(from+(to-from)*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+const money=v=>ar(v)+' ج';
+function sim(){const [c,t,l,d]=S.map(s=>+s.value);S.forEach(s=>s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%'));
+  $('#oCust').textContent=ar(c);$('#oTicket').textContent=ar(t)+' ج';$('#oLift').textContent=ar(l)+'٪';$('#oDays').textContent=ar(d);
+  const base=c*d*t,extra=base*l/100,visits=c*d*l/100;
+  anim($('#rMonth'),extra,ar);$('#rVisits').textContent=`≈ ${ar(visits)} زيارة إضافية شهرياً من عملاء حاليين`;
+  anim($('#rLow'),extra/2,money);anim($('#rMid'),extra,money);anim($('#rYear'),extra*12,money);$('#rMidL').textContent=ar(l)+'٪ تحسّن';
+  $('#cNow').textContent=money(base);$('#cNew').textContent=money(base+extra);
+  $('#bNow').style.width=(base/(base+extra)*100)+'%';$('#bNew').style.width='100%'}
+S.forEach(s=>s.addEventListener('input',sim));sim();
+
+/* questionnaire */
+const LS='loyalty_consult_v1';const qs={challenges:[],needs:[]};
+const LBL={retention:'العملاء مش بيرجعوا',data:'مفيش بيانات عن العملاء',paper:'كروت ورقية',marketing:'تسويق ضعيف التفاعل',offers:'صعوبة إدارة العروض',cards:'بطاقات ولاء رقمية',points:'نقاط ومكافآت',crm:'إدارة العملاء',campaigns:'حملات تسويقية',analytics:'تحليلات وتقارير',branches:'إدارة الفروع'};
+let step=0;const steps=$$('.q-step'),fields=['bName','bType','bBranches','bVolume','cName','cPhone','cEmail','cNotes'];
+/* answers stay in memory only; nothing is stored on the device */
+const save=()=>{};
+$$('.chips').forEach(g=>{const k=g.dataset.group;$$('.chip',g).forEach(c=>{c.setAttribute('aria-pressed',qs[k].includes(c.dataset.v));c.onclick=()=>{const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);qs[k]=on?[...qs[k],c.dataset.v]:qs[k].filter(x=>x!==c.dataset.v);$('#err-'+k).classList.remove('show');save()}})});
+fields.forEach(f=>{const el=$('#'+f),em=$('.em',el.closest('.f'));if(em){em.id='em-'+f;el.setAttribute('aria-describedby','em-'+f)}el.addEventListener('input',()=>{el.closest('.f').classList.remove('err');el.removeAttribute('aria-invalid');save()});el.addEventListener('change',save)});
+const vf=(id,ok)=>{const el=$('#'+id);el.closest('.f').classList.toggle('err',!ok);ok?el.removeAttribute('aria-invalid'):el.setAttribute('aria-invalid','true');return ok};
+const toLatin=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function validate(s){let first=null;const chk=(id,c)=>{if(!vf(id,c))first=first||id};
+  if(s===0)['bName','bType','bBranches','bVolume'].forEach(id=>chk(id,$('#'+id).value.trim().length>0));
+  if(s===1||s===2){const k=s===1?'challenges':'needs';if(!qs[k].length){$('#err-'+k).classList.add('show');$('.chip',steps[s]).focus();return false}}
+  if(s===3){chk('cName',$('#cName').value.trim().length>=2);const digits=toLatin($('#cPhone').value).replace(/\D/g,'');chk('cPhone',digits.length>=8&&digits.length<=15);const em=$('#cEmail').value.trim();chk('cEmail',!em||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))}
+  if(first){$('#'+first).focus();return false}return true}
+function review(){const v=id=>$('#'+id).value.trim()||'—';const rows=[['اسم النشاط',v('bName'),0],['نوع النشاط',v('bType'),0],['الفروع',v('bBranches'),0],['العملاء يومياً',v('bVolume'),0],['التحديات',qs.challenges.map(x=>LBL[x]).join('، '),1],['القدرات المطلوبة',qs.needs.map(x=>LBL[x]).join('، '),2],['الاسم',v('cName'),3],['الموبايل',v('cPhone'),3],['البريد',v('cEmail'),3],['ملاحظات',v('cNotes'),3]];
+  $('#review').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd></dd><button type="button" data-go="${r[2]}" aria-label="تعديل ${r[0]}">تعديل</button></div>`).join('');
+  $$('#review dd').forEach((dd,i)=>dd.textContent=rows[i][1]);$$('#review [data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
+function recommend(){const t=$('#bType').value,br=$('#bBranches').value,vol=$('#bVolume').value,c=qs.challenges,n=qs.needs;
+  const freq=['كافيه','محمصة قهوة','صالون حلاقة','جيم'].includes(t);
+  const model=freq?'بطاقة أختام بسيطة (مثلاً: كل ١٠ زيارات = مكافأة) مع نقاط إضافية للعروض الخاصة، لأن طبيعة نشاطك قائمة على الزيارات المتكررة.':'نظام نقاط حسب قيمة الفاتورة مع مستويات للعملاء الأوفى، لأن قيمة الشراء عندك بتختلف من زيارة للتانية.';
+  const plan=br==='فرع واحد'||!br?'بداية مركّزة: فرع واحد، بطاقة رقمية، ومكافأة أو اتنين واضحين، ولوحة تحكم أساسية.':(br==='أكثر من ١٠'?'إعداد مؤسسي: إدارة مركزية للفروع، صلاحيات متقدمة للموظفين، وتقارير مقارنة بين الفروع.':'إعداد للنمو: بطاقة موحّدة لكل الفروع مع تقرير أداء لكل فرع وصلاحيات للمديرين.');
+  const s=[];if(c.includes('paper'))s.push('استبدال الكارت الورقي بكود QR على الكاونتر، ونقل أختام العملاء الحاليين في أول أسبوع.');
+  if(c.includes('retention'))s.push('حملة «وحشتنا» للعملاء اللي غابوا أكتر من ٣٠ يوم.');
+  if(c.includes('data')||n.includes('crm')||n.includes('analytics'))s.push('تفعيل ملفات العملاء وتقسيمهم لشرائح (جديد، دائم، غائب) من أول يوم.');
+  if(c.includes('marketing')||n.includes('campaigns'))s.push('إرسال عروض موجهة لشريحة واحدة بدل خصم عام للكل، ومقارنة النتيجة.');
+  if(c.includes('offers'))s.push('جدولة العروض والكوبونات من لوحة التحكم بتاريخ بداية ونهاية.');
+  if(n.includes('branches')&&br!=='فرع واحد')s.push('ربط كل الفروع ببطاقة واحدة مع تقرير لكل فرع.');
+  if(!s.length)s.push('البدء ببطاقة ولاء رقمية ومكافأة واحدة واضحة، ثم التوسع حسب البيانات.');
+  const notes=[];if(vol==='أكثر من ٤٠٠')notes.push('مع حجم العملاء ده، الأفضل تسجيل الزيارة بمسح سريع من الموظف لتقليل الانتظار.');
+  if(n.includes('campaigns'))notes.push('إرسال SMS أو واتساب يحتاج مزوّد رسائل خارجي بتكلفة منفصلة.');
+  return {model,plan,steps:s,notes}}
+function summaryText(r){const v=id=>$('#'+id).value.trim();return `طلب استشارة — برنامج ولاء رقمي\n\nالنشاط: ${v('bName')} (${v('bType')})\nالفروع: ${v('bBranches')}\nالعملاء يومياً: ${v('bVolume')}\nالتحديات: ${qs.challenges.map(x=>LBL[x]).join('، ')}\nالقدرات المطلوبة: ${qs.needs.map(x=>LBL[x]).join('، ')}\n\nالتواصل: ${v('cName')} · ${v('cPhone')}${v('cEmail')?' · '+v('cEmail'):''}\n\nالتوصية المبدئية:\n- الإعداد المقترح: ${r.plan}\n- نموذج الولاء: ${r.model}\n${r.steps.map(s=>'- '+s).join('\n')}\n${r.notes.map(s=>'* '+s).join('\n')}\n`}
+function result(){const r=recommend(),name=$('#bName').value.trim(),el=$('#resultStep');
+  el.innerHTML=`<div class="result"><div class="head"><span class="ic"><i data-lucide="check"></i></span><div><small style="color:var(--bronze);font-family:var(--f-display)">توصية مبدئية</small><h3 style="margin:0" tabindex="-1"></h3></div></div>
+  <div class="rec plan"><h4><i data-lucide="layers"></i>الإعداد المقترح</h4><p data-r="plan"></p></div>
+  <div class="rec"><h4><i data-lucide="wallet-cards"></i>نموذج الولاء المناسب</h4><p data-r="model" style="color:var(--muted);font-size:.92rem"></p></div>
+  <div class="rec"><h4><i data-lucide="list-checks"></i>أول خطوات مقترحة</h4><ul>${r.steps.map(()=>`<li><i data-lucide="arrow-left"></i><span></span></li>`).join('')}</ul></div>
+  ${r.notes.length?`<div class="note"><i data-lucide="info"></i><span data-r="notes"></span></div>`:''}
+  <div class="note"><i data-lucide="shield-check"></i><span>التوصية دي اتولّدت على جهازك من إجاباتك. لما تضغط الزر تحت، هيفتح واتساب برسالة جاهزة فيها كل إجاباتك، ومش هيتبعت حاجة غير لما تضغط إرسال بنفسك.</span></div>
+  <div class="res-actions"><button type="button" class="btn btn-wa" id="rWa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.5.2-.7.2-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>أرسل الطلب عبر واتساب</span></button><button type="button" class="btn btn-ghost" id="rCopy"><i data-lucide="copy"></i>نسخ الرسالة</button><button type="button" class="btn btn-ghost" id="rNew"><i data-lucide="rotate-ccw"></i>بدء من جديد</button></div>
+  <div class="wa-ok" id="waOk" role="status" aria-live="polite" hidden><span class="ic"><i data-lucide="message-circle"></i></span><div><b>تم تجهيز رسالة الاستشارة!</b><p>راجع بياناتك في واتساب واضغط إرسال لإتمام طلب الاستشارة.</p><p class="sub">واتساب مفتحش؟ <a id="waAgain" target="_blank" rel="noopener">فتح واتساب مرة أخرى</a></p></div></div><p id="rMsg" role="status" style="font-size:.84rem;color:var(--forest-3);margin-top:10px"></p></div>`;
+  $('h3',el).textContent=`خطة مقترحة لـ ${name}`;$('[data-r=plan]',el).textContent=r.plan;$('[data-r=model]',el).textContent=r.model;$$('.rec ul li span',el).forEach((s,i)=>s.textContent=r.steps[i]);if(r.notes.length)$('[data-r=notes]',el).textContent=r.notes.join(' ');
+  const txt=summaryText(r);
+  $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(generateWhatsAppMessage(collectConsultationData()));$('#rMsg').textContent='تم نسخ الرسالة.'}catch(e){$('#rMsg').textContent='تعذّر النسخ تلقائياً.'}};
+  $('#rWa').onclick=openWhatsAppConsultation;
+  $('#rNew').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}$('#qForm').reset();$('#waOk')&&($('#waOk').hidden=true);qs.challenges=[];qs.needs=[];$$('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));go(0)};
+  icons()}
+/* WhatsApp click-to-chat */
+const WHATSAPP_CONFIG={phoneNumber:'201288804625',baseUrl:'https://wa.me/'};
+function collectConsultationData(){const v=id=>$('#'+id).value.trim();const r=recommend();
+  return {name:v('cName'),phone:v('cPhone'),email:v('cEmail'),notes:v('cNotes'),business:v('bName'),type:v('bType'),branches:v('bBranches'),volume:v('bVolume'),
+    challenges:qs.challenges.map(x=>LBL[x]),needs:qs.needs.map(x=>LBL[x]),rec:r}}
+function validateConsultationData(d){const missing=[];
+  if(!d.business)missing.push(0);if(!d.type)missing.push(0);if(!d.branches)missing.push(0);if(!d.volume)missing.push(0);
+  if(!d.challenges.length)missing.push(1);if(!d.needs.length)missing.push(2);
+  const digits=toLatin(d.phone).replace(/\D/g,'');if(d.name.length<2||digits.length<8||digits.length>15)missing.push(3);
+  if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))missing.push(3);
+  return missing.length?Math.min(...missing):-1}
+function generateWhatsAppMessage(d){const L='━━━━━━━━━━━━━━━━━━',list=a=>a.map(x=>'• '+x).join('\n');const o=[];
+  o.push(L,'طلب استشارة جديدة',BRAND,L,'','👤 بيانات العميل','','الاسم: '+d.name,'','رقم الهاتف: '+d.phone);
+  if(d.email)o.push('','البريد الإلكتروني: '+d.email);
+  o.push('',L,'🏢 بيانات النشاط التجاري','','اسم النشاط: '+d.business,'','نوع النشاط: '+d.type,'','عدد الفروع: '+d.branches,'','متوسط عدد العملاء: '+d.volume+' يومياً');
+  o.push('',L,'⚠️ التحديات الحالية','',list(d.challenges),'',L,'✨ الخدمات المطلوبة','',list(d.needs));
+  o.push('',L,'📋 ملخص الاستشارة','','الإعداد المقترح: '+d.rec.plan,'','نموذج الولاء: '+d.rec.model,'','أول خطوات مقترحة:',list(d.rec.steps));
+  if(d.rec.notes.length)o.push('',list(d.rec.notes));
+  if(d.notes)o.push('',L,'📝 ملاحظات إضافية','',d.notes);
+  o.push('',L,'','أرغب في مناقشة الحلول المناسبة لنشاطي التجاري.');return o.join('\n')}
+let waBusy=false;
+function openWhatsAppConsultation(){
+  if(waBusy) return;
+
+  const d = collectConsultationData();
+  const bad = validateConsultationData(d);
+
+  if(bad >= 0){
+    go(bad);
+    validate(bad);
+    return;
+  }
+
+  const message = generateWhatsAppMessage(d);
+  const url = `https://wa.me/${WHATSAPP_CONFIG.phoneNumber}?text=${encodeURIComponent(message)}`;
+
+  const btn = $('#rWa');
+  const ok = $('#waOk');
+  const retry = $('#waAgain');
+
+  // Keep a normal clickable fallback available even if the browser blocks navigation.
+  retry.href = url;
+  retry.target = '_blank';
+  retry.rel = 'noopener noreferrer';
+  ok.hidden = false;
+
+  waBusy = true;
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  $('span', btn).textContent = 'جاري فتح واتساب…';
+
+  // Navigate the current tab. This avoids popup-blocker and embedded-preview
+  // issues caused by window.open() or third-party WhatsApp redirect pages.
+  window.location.assign(url);
+
+  setTimeout(() => {
+    waBusy = false;
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    $('span', btn).textContent = 'أرسل الطلب عبر واتساب';
+  }, 2500);
+}
+function go(s,focus=true){step=s;steps.forEach((el,i)=>el.classList.toggle('on',i===s));
+  $$('#qSteps li').forEach((li,i)=>{li.classList.toggle('cur',i===s);li.classList.toggle('done',i<s)});
+  $('#qBar').style.width=(Math.min(s+1,5)/5*100)+'%';
+  $('#qPrev').hidden=s===0;$('#qNav').style.display=s===5?'none':'flex';
+  $('#qNext').innerHTML=s===4?'اعرض التوصية<i data-lucide="sparkles"></i>':'التالي<i data-lucide="arrow-left" class="arrow"></i>';
+  if(s===4)review();if(s===5)result();icons();
+  if(!focus)return;const h=$('h3',steps[s]);if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+  const sh=$('.q-shell');if(sh.getBoundingClientRect().top<0)sh.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+$('#qNext').onclick=()=>{if(validate(step))go(step+1)};$('#qPrev').onclick=()=>go(step-1);
+$('#qForm').addEventListener('submit',e=>{e.preventDefault();$('#qNext').click()});
+
+$('#yr').textContent=ar(new Date().getFullYear()).replace(/٬/g,'');
+icons();addEventListener('load',icons);
+})();
+</script>
+</body>
+</html>

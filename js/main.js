@@ -9,6 +9,7 @@ import { initRevealOnScroll, initHeroParallax } from './modules/animations.js';
 import { initDemo, closeVoucher } from './modules/interactive-demo.js';
 import { initDashboard } from './modules/dashboard.js';
 import { initIndustries } from './modules/industries.js';
+import { initPricing } from './modules/pricing.js';
 import { initCalculator } from './modules/calculator.js';
 import { initConsultationForm } from './modules/consultation-form.js';
 
@@ -21,6 +22,7 @@ initHeroParallax();
 initDemo();
 initDashboard();
 initIndustries();
+initPricing();
 initCalculator();
 initConsultationForm();
 

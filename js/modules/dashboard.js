@@ -6,7 +6,7 @@
 import { $, $$, RM, ar, icons, animateNumber } from './utilities.js';
 import { DASHBOARD_KPIS, DASHBOARD_KPI_LABELS, DASHBOARD_DAYS, DASHBOARD_CUSTOMERS } from '../data/content.js';
 
-const TITLES = { overview: 'نظرة عامة', customers: 'العملاء', campaigns: 'الحملات', branches: 'الفروع' };
+const TITLES = { overview: 'نظرة عامة', customers: 'العملاء', branches: 'الفروع' };
 
 let period = 30;
 let dashboardReady = false;
@@ -137,18 +137,6 @@ function renderChart() {
     $$('#dashboard .bar i').forEach((bar) => { bar.style.width = bar.dataset.w + '%'; });
   }));
 
-  const scale = period / 30;
-  $('#campCards').innerHTML = [
-    ['نقاط مضاعفة الخميس', 420 * scale, 'عميل استخدم العرض'],
-    ['وحشتنا', 96 * scale, 'عميل استلم الرسالة'],
-    ['عيد ميلاد سعيد', 38 * scale, 'مكافأة اتبعتت'],
-  ].map((card) => `<div class="panel"><p>${card[0]}</p><div class="v num">${ar(card[1])}</div><p>${card[2]}</p></div>`).join('');
-
-  $('#funnel').innerHTML = [
-    ['استلموا الرسالة', 100, 96],
-    ['فتحوا البطاقة', 64, 61],
-    ['رجعوا وزاروا', 28, 27],
-  ].map((row) => `<div style="width:${row[1]}%"><span>${row[0]}</span><b class="num">${ar(row[2] * scale)}</b></div>`).join('');
 }
 
 export function initDashboard() {
@@ -179,6 +167,12 @@ export function initDashboard() {
       icons();
     });
   });
+
+  // Render once off-screen so the section's height is stable immediately and
+  // anchor navigation below it is not pushed down when it scrolls into view.
+  renderKpis();
+  renderChart();
+  icons();
 
   new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting && !dashboardReady) {

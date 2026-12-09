@@ -19,6 +19,7 @@ loyalty-system/
 │   ├── typography.css          # Type scale and text utilities
 │   ├── layout.css              # Page shell, sections, structural grids
 │   ├── components.css          # Navigation, cards, dashboard, forms, voucher
+│   ├── pricing.css             # Pricing groups, plan cards and comparison strip
 │   ├── animations.css          # Keyframes, reveal states, reduced motion
 │   └── responsive.css          # Media queries (loaded last)
 ├── js/
@@ -31,6 +32,7 @@ loyalty-system/
 │       ├── interactive-demo.js # Loyalty card demo and voucher
 │       ├── dashboard.js        # Dashboard demo (KPIs, chart, tabs)
 │       ├── industries.js       # Industry tabs and images
+│       ├── pricing.js          # Starter feature-list disclosure
 │       ├── calculator.js       # Business impact simulator
 │       ├── consultation-form.js# Questionnaire, validation, recommendation
 │       ├── whatsapp.js         # WhatsApp click-to-chat integration
@@ -75,6 +77,7 @@ step or Worker is required.
 - **Brand name** — `js/data/content.js` (`BRAND`). It is applied to every `[data-brand]` element.
 - **Rewards** — `REWARDS` in `js/data/content.js`.
 - **Industries** — `INDUSTRIES` in `js/data/content.js`.
+- **Pricing and plans** — the `#pricing` section in `index.html`; styles live in `css/pricing.css`. Prices are written in Arabic-Indic numerals.
 - **Dashboard demo data** — `DASHBOARD_*` exports in `js/data/content.js` and `js/modules/dashboard.js`.
 - **WhatsApp destination** — `WHATSAPP_CONFIG.phoneNumber` in `js/modules/whatsapp.js`.
 - **Consultation inbox** — `CONTACT_EMAIL` in `js/data/content.js` (placeholder, unused by the form).

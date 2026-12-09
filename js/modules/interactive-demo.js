@@ -23,7 +23,6 @@ const initialState = () => ({
 
 let state = initialState();
 let selected = null;
-let multiplier = 1;
 let toastTimer = null;
 
 function renderDemo(bump) {
@@ -99,7 +98,7 @@ function countTo(from, to) {
 }
 
 function addVisit() {
-  const earned = 80 * multiplier;
+  const earned = 80;
   const from = state.pts;
   state.stamps += 1;
   let extra = '';
@@ -110,21 +109,22 @@ function addVisit() {
     extra = ' · اكتملت الأختام!';
   }
 
-  state.hist.unshift(['زيارة · فرع المعادي' + (multiplier > 1 ? ' (نقاط مضاعفة)' : ''), '+' + ar(earned)]);
-  multiplier = 1;
+  state.hist.unshift(['زيارة · فرع المعادي', '+' + ar(earned)]);
   showToast(`+${ar(earned)} نقطة`, 'تم تسجيل زيارتك' + extra);
   countTo(from, from + earned);
 }
 
-function addBonus() {
-  multiplier = 2;
-  showToast('نقاط مضاعفة على زيارتك الجاية', 'عرض من محمصة الحي · صالح لحد الخميس');
+function addGift() {
+  const from = state.pts;
+  state.pts += 200;
+  state.hist.unshift(['مكافأة نقاط · من النشاط', '+٢٠٠']);
+  showToast('+٢٠٠ نقطة', 'هدية من النشاط اتضافت لرصيدك');
+  countTo(from, from + 200);
 }
 
 function resetDemo() {
   state = initialState();
   selected = null;
-  multiplier = 1;
   renderDemo(true);
   showToast('تمت إعادة التجربة', 'الرصيد رجع لـ ٦٤٠ نقطة');
 }
@@ -180,7 +180,7 @@ export function initDemo() {
   renderStamps($('#miniStamps'), 6);
 
   $('#addVisit').addEventListener('click', addVisit);
-  $('#addBonus').addEventListener('click', addBonus);
+  $('#addGift').addEventListener('click', addGift);
   $('#resetDemo').addEventListener('click', resetDemo);
   $('#redeemBtn').addEventListener('click', redeem);
   $('#vClose').addEventListener('click', closeVoucher);

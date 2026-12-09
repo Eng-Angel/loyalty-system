@@ -122,12 +122,11 @@ export const CONSULT_LABELS = {
   retention: 'العملاء مش بيرجعوا',
   data: 'مفيش بيانات عن العملاء',
   paper: 'كروت ورقية',
-  marketing: 'تسويق ضعيف التفاعل',
   offers: 'صعوبة إدارة العروض',
   cards: 'بطاقات ولاء رقمية',
   points: 'نقاط ومكافآت',
   crm: 'إدارة العملاء',
-  campaigns: 'حملات تسويقية',
+  menu: 'منيو رقمي و QR',
   analytics: 'تحليلات وتقارير',
   branches: 'إدارة الفروع',
 };
